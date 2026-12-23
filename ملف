@@ -1,68 +1,93 @@
-مهم ل اخذ فواكه من الأرض
-workspace.Dropped_Items
-جزر موجوده ل انتقال
-بدايه لفل 0 و مكان 175.2991486, -37.0284996, -668.3280640
-جليد لفل 300 و مكان 175.2991486, -37.0284996, -668.3280640
-قرده لفل 600 و مكان -3009.6450195, -91.0185089, 626.4689941
-صحراء لفل 750 و مكان -482.6550293, -92.6515884, -2817.8811035
-هالوين لفل 900 و مكان -1201.2349854, -92.8505096, 983.2890015
-امونقص لفل 1150 و مكان 1850.8566895, 122.0004349, 3051.1284180
-سكما لفل 1250 و مكان -2851.1088867, -81.0291595, 3086.0522461
-مدينه مشكوكه لفل 1500 و مكان 1410.0831299, -51.6964989, 2668.3933105
-نوب لفل 1600 و مكان 3354.6018066, -51.6273155, 4566.2045898
-وحش امونكص لفل 1700 و مكان 6768.8081055, -94.7331390, 4547.6547852
-منطقه فايت لفل 2000 و مكان 3769.7099609, -92.3203049, -551.6708984
-مستر بيست لفل 2100 و مكان 1799.7500000, -90.4590073, -4829.4692383
-منطقه رايد لفل 1500 مكان 2750.7080078, -57.3258171, -4489.9965820
+أول شي تكسير أشجار حولك
 
+ل مسك اداه تكسير
+local args = {
+	"FireAllClients",
+	game:GetService("Players").LocalPlayer:WaitForChild("Inventory"):WaitForChild("Old Axe")
+}
+game:GetService("ReplicatedStorage"):WaitForChild("RemoteEvents"):WaitForChild("EquipItemHandle"):FireServer(unpack(args))
 
-أوتو لفل
-لفل 0 إلى 50
-workspace.Monster:GetChildren()[7]
-في خمسه من نفس نوع فسوي
+نضام تكسير
 
-لفل 50 إلى 100
-workspace.Monster["Golden Floppa"]
-في خمسه من نفس نوع فسوي
+local Event = game:GetService("ReplicatedStorage").RemoteEvents.PlayEnemyHitSound
+Event:FireServer(
+    "FireAllClients",
+    workspace.Map.Foliage:GetChildren()[664],
+    game:GetService("Players").LocalPlayer.Inventory["Old Axe"]
+)
 
-لفل 100 إلى 200
-workspace.Monster["Big Floppa"]
-منه بس واحد و هو boss
+الي بعده سحب لوت كامل ماب كله ينسحب لك قدامك بعيد شوي بشكل مربع كبير مو مستطيل 
 
-لفل 200 إلى 250
-workspace.Monster:GetChildren()[20]
-في خمسه من نفس نوع فسوي
+نضام شيل
 
-لفل 250 إلى 300
-workspace.Monster["Walter Dog"]
-منه بس واحد و هو boss
+local Event = game:GetService("ReplicatedStorage").RemoteEvents.RequestStartDraggingItem
+Event:FireServer(
+    game:GetService("Players").Nil13677.ItemBag:GetChildren()[12]
+)
 
-من لفل 300 إلى 350
-workspace.Monster["Staring Fish"]
-في اربعه من نفس نوع فسوي
+نضام ايقاف شيل
 
-من لفل 350 إلى 450
-workspace.Monster:GetChildren()[13]
-في سته من نفس نوع فسوي
+local Event = game:GetService("ReplicatedStorage").RemoteEvents.StopDraggingItem
+Event:FireServer(
+    workspace.Items:GetChildren()[163]
+)
 
-من لفل 450 إلى 500
-workspace.Monster["The Rock"]
-في خمسه من نفس نوع فسوي
+الي بعده قتل حيوانات قريبه
 
-من لفل 500 إلى 550
-workspace.Monster:GetChildren()[8]
-في منه أربعه من نفس نوع فسوي
+نضام مسك عندك
 
-من لفل 550 إلى 600
-workspace.Monster["Sus Face"]
-منه بس واحد وهو boss
+نضام ضرب
 
-من لفل 600 إلى 650
-workspace.Monster["Snow Tree"]
-منه بس واحد وهو boss
+local Event = game:GetService("ReplicatedStorage").RemoteEvents.RequestReplicateSound
+Event:FireServer(
+    "FireAllClients",
+    "WeaponHit",
+    {
+        Instance = game:GetService("Players").LocalPlayer.Character.Head,
+        Volume = 0.40000000000000002,
+        FallbackPosition = Vector3.new(76.22540283203125, -1.4231059551239014, -134.14945983886719)
+    }
+)
 
-من لفل 650 إلى 700
-workspace.Monster:GetChildren()[9]
-منه سته من نفس نوع فسوي
+حيوانات في ماب 
+workspace.Characters
 
-من 700 إلى 750
+الي بعده esp حيوانات
+workspace.Characters
+
+الي بعده انتقال إلى اطفال 
+
+طفل الأول 
+workspace.Characters["Lost Child"]
+
+طفل رابع
+workspace.Characters["Lost Child4"]
+
+طفل ثاني
+workspace.Characters["Lost Child2"]
+
+طفل ثالث
+workspace.Characters["Lost Child3"]
+
+الي بعده تنزيل لوت في أماكن معينه
+
+أول شي مكان معدنيه
+workspace.Map.Campground.Scrapper
+ثاني شي نار
+workspace.Map.Campground.MainFire
+
+الي بعده فتح صناديق ماب كامل
+
+نضام فتح
+workspace.Items:GetChildren()[142].Main.ProximityAttachment.ProximityInteraction
+
+صناديق ماب 
+workspace.Items["Item Chest"]
+خلي يسوي فتح لكلك صناديق و يبحث عن جميع Item Chest وبعدها يفتحهن
+
+الي بعده تكبير مساحة hit box  بوتات لقت من بعيد
+الي بعده أوتو ضرب ب اداه بدون مسك اداه
+الي بعده full brings 
+الي بعده طيران مناسب لجوال بنضام تحريك 
+الي بعده تغير سرعه 
+الي بعده esp لاعبين
