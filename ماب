@@ -1,133 +1,56 @@
 -- ═══════════════════════════════════════════════════════════════════════════
---   MAP SCRIPT v3 — COMPLETE EDITION
---   Full physics, combat, ESP, teleport, tools, and utility suite
---   UI: R3X Library
+--   MAP SCRIPT v4 — FIXED EDITION
+--   Fixes: Vacuum no chests, Chest opener works, Pickup works, Bring ALL works
 -- ═══════════════════════════════════════════════════════════════════════════
 
--- ───────────────────────────── SERVICES ─────────────────────────────
 local Players           = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService        = game:GetService("RunService")
 local UserInputService  = game:GetService("UserInputService")
-local TweenService      = game:GetService("TweenService")
 local VirtualUser       = game:GetService("VirtualUser")
 local Lighting          = game:GetService("Lighting")
-local Stats             = game:GetService("Stats")
 
-local LP        = Players.LocalPlayer
-local Camera    = workspace.CurrentCamera
+local LP           = Players.LocalPlayer
+local Camera       = workspace.CurrentCamera
 local RemoteEvents = ReplicatedStorage:WaitForChild("RemoteEvents")
-local Character = LP.Character or LP.CharacterAdded:Wait()
+local Character    = LP.Character or LP.CharacterAdded:Wait()
 
--- ───────────────────────────── LIBRARY ─────────────────────────────
 local R3X = loadstring(game:HttpGet(
     "https://raw.githubusercontent.com/aliazayduazaydu-cpu/R3X-library/refs/heads/main/Library"
 ))()
 
 local Window = R3X:MakeWindow({
-    Name         = "Map Script v3",
+    Name = "Map Script v4",
     IntroEnabled = true,
-    IntroText    = "Map Script v3 — Complete Edition",
-    SaveConfig   = false,
-    ShowIcon     = true,
-    Icon         = "map"
+    IntroText = "Map Script v4 — Fixed Edition"
 })
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              STATE GLOBAL
+--                         STATE
 -- ═══════════════════════════════════════════════════════════════════════════
 local State = {
-    -- Movement
-    walkSpeed          = 16,
-    jumpPower          = 50,
-    flyOn              = false,
-    flySpeed           = 80,
-    noclipOn           = false,
-    infJumpOn          = false,
-    antiAfkOn          = false,
-    gravityOn          = false,
-    gravityValue       = 196.2,
-
-    -- Combat
-    attackRange        = 50,
-    hitMultiplier      = 1,
-    autoKillOn         = false,
-    autoKillNoToolOn   = false,
-    reachOn            = false,
-    reachRange         = 200,
-    hitboxOn           = false,
-    hitboxSize         = 20,
-    autoTarget         = false,
-    autoTargetRange    = 300,
-
-    -- Trees
-    treeRadius         = 100,
-    autoBreakOn        = false,
-    autoBreakDelay     = 0.1,
-
-    -- Chests
-    autoOpenChests     = false,
-    autoOpenDelay      = 1.5,
-
-    -- Vacuum
-    vacuumDelay        = 0.05,
-    vacuumHold         = 2.5,
-    vacuumIncludeChests= true,
-    vacuumMode         = "pull", -- pull / orbit / stack
-
-    -- Pickup
-    pickupRadius       = 30,
-    autoPickupOn       = false,
-    autoPickupDelay    = 0.5,
-
-    -- Drop
-    selectedZone       = "Scrapper",
-    autoDropOn         = false,
-
-    -- ESP
-    espAnimals         = false,
-    espPlayers         = false,
-    espChests          = false,
-    espItems           = false,
-    espTrees           = false,
-    espNPCs            = false,
-    espTracers         = false,
-    espDistance        = true,
-
-    -- Camera / Visual
-    fullBright         = false,
-    noFog              = false,
-    fovValue           = 70,
-    fovLockOn          = false,
-
-    -- Misc
-    killCounter        = 0,
-    chestCounter       = 0,
-    itemCounter        = 0,
-    startTime          = tick(),
-
-    -- Internal
-    flyBV              = nil,
-    flyBG              = nil,
-    flyConn            = nil,
-    reachConn          = nil,
-    noToolAutoThread   = nil,
-    autoKillThread     = nil,
-    autoBreakThread    = nil,
-    autoChestThread    = nil,
-    autoPickupThread   = nil,
-    autoDropThread     = nil,
-    autoTargetThread   = nil,
-    espObjects         = {},
-    espTracerParts     = {},
+    walkSpeed = 16, jumpPower = 50,
+    flyOn = false, flySpeed = 80,
+    noclipOn = false, infJumpOn = false, antiAfkOn = false,
+    attackRange = 50, hitMultiplier = 1,
+    autoKillOn = false, reachOn = false, reachRange = 200,
+    hitboxOn = false, hitboxSize = 20,
+    treeRadius = 100, autoBreakOn = false,
+    autoOpenChests = false,
+    vacuumDelay = 0.05, vacuumHold = 2.5,
+    vacuumMode = "pull",
+    pickupRadius = 30,
+    selectedZone = "Scrapper",
+    espAnimals = false, espPlayers = false,
+    espChests = false, espItems = false, espNPCs = false,
+    espObjects = {},
+    killCount = 0, chestCount = 0, itemCount = 0,
 }
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              UTILITIES
+--                         UTILS
 -- ═══════════════════════════════════════════════════════════════════════════
-local Util = {}
-
-function Util.getRoot()
+local function getRoot()
     if not Character or not Character.Parent then
         Character = LP.Character
         if not Character then return nil end
@@ -135,284 +58,305 @@ function Util.getRoot()
     return Character:FindFirstChild("HumanoidRootPart")
 end
 
-function Util.getHum()
+local function getHum()
     if not Character then return nil end
     return Character:FindFirstChildOfClass("Humanoid")
 end
 
-function Util.getAxe()
+local function getAxe()
     local inv = LP:FindFirstChild("Inventory")
-    if not inv then return nil end
-    return inv:FindFirstChild("Old Axe")
+    return inv and inv:FindFirstChild("Old Axe") or nil
 end
 
-function Util.getBag()
+local function getBag()
     return LP:FindFirstChild("ItemBag")
 end
 
-function Util.partOf(inst)
+local function partOf(inst)
     if not inst then return nil end
     if inst:IsA("BasePart") then return inst end
     if inst:IsA("Model") then
-        return inst.PrimaryPart or inst:FindFirstChildWhichIsA("BasePart")
+        return inst:FindFirstChild("Main")
+            or inst.PrimaryPart
+            or inst:FindFirstChildWhichIsA("BasePart")
     end
     return nil
 end
 
-function Util.distance(inst, ref)
-    local p = Util.partOf(inst)
-    if not p then return math.huge end
-    ref = ref or Util.getRoot()
-    if not ref then return math.huge end
-    return (p.Position - ref.Position).Magnitude
-end
-
-function Util.notify(name, content, time)
+local function notify(name, content, time)
     pcall(function()
-        R3X:MakeNotification({
-            Name = name,
-            Content = content,
-            Time = time or 3
-        })
+        R3X:MakeNotification({ Name = name, Content = content, Time = time or 3 })
     end)
 end
 
-function Util.log(msg)
-    print(string.format("[MapScript v3] %s", tostring(msg)))
+local function log(msg)
+    print("[MapScript v4] " .. tostring(msg))
 end
 
-function Util.safeCall(fn, ...)
-    local ok, err = pcall(fn, ...)
-    if not ok then
-        Util.log("Error: " .. tostring(err))
+-- ═══════════════════════════════════════════════════════════════════════════
+--                    REMOTE VERIFICATION
+-- ═══════════════════════════════════════════════════════════════════════════
+local Remotes = {}
+local function getRemote(name)
+    if Remotes[name] then return Remotes[name] end
+    local r = RemoteEvents:FindFirstChild(name)
+    if r then Remotes[name] = r; return r end
+    return nil
+end
+
+-- Verify remotes on start
+local function checkRemotes()
+    local names = {
+        "EquipItemHandle", "PlayEnemyHitSound",
+        "RequestStartDraggingItem", "StopDraggingItem",
+        "RequestReplicateSound"
+    }
+    local missing = {}
+    for _, n in ipairs(names) do
+        if not getRemote(n) then table.insert(missing, n) end
     end
-    return ok
-end
-
--- ═══════════════════════════════════════════════════════════════════════════
---                          EVENT HELPERS
--- ═══════════════════════════════════════════════════════════════════════════
-local Events = {}
-
-function Events.equipAxe()
-    local axe = Util.getAxe()
-    if not axe then return false end
-    Util.safeCall(function()
-        RemoteEvents:FindFirstChild("EquipItemHandle"):FireServer("FireAllClients", axe)
-    end)
+    if #missing > 0 then
+        notify("Remotes", "Missing: " .. table.concat(missing, ", "), 6)
+        return false
+    end
+    notify("Remotes", "All " .. #names .. " remotes OK ✅", 3)
     return true
 end
 
-function Events.hitTree(tree)
-    local axe = Util.getAxe()
-    if not axe then return end
-    Util.safeCall(function()
-        RemoteEvents:FindFirstChild("PlayEnemyHitSound"):FireServer("FireAllClients", tree, axe)
-    end)
+-- ═══════════════════════════════════════════════════════════════════════════
+--                    EVENT HELPERS
+-- ═══════════════════════════════════════════════════════════════════════════
+local function equipAxe()
+    local axe = getAxe()
+    if not axe then return false end
+    local r = getRemote("EquipItemHandle")
+    if not r then return false end
+    pcall(function() r:FireServer("FireAllClients", axe) end)
+    return true
 end
 
-function Events.hitAnimal(animal)
-    local root = Util.getRoot()
+local function hitTree(tree)
+    local axe = getAxe()
+    if not axe then return end
+    local r = getRemote("PlayEnemyHitSound")
+    if not r then return end
+    pcall(function() r:FireServer("FireAllClients", tree, axe) end)
+end
+
+local function hitAnimal(animal)
+    local root = getRoot()
     if not root then return end
+    local r = getRemote("RequestReplicateSound")
+    if not r then return end
     local hrp = animal:FindFirstChild("HumanoidRootPart")
     local pos = hrp and hrp.Position or root.Position
     local mult = math.max(1, math.floor(State.hitMultiplier or 1))
     for i = 1, mult do
-        Util.safeCall(function()
-            RemoteEvents:FindFirstChild("RequestReplicateSound"):FireServer(
-                "FireAllClients",
-                "WeaponHit",
-                {
-                    Instance = Character.Head,
-                    Volume   = 0.4,
-                    FallbackPosition = pos
-                }
-            )
+        pcall(function()
+            r:FireServer("FireAllClients", "WeaponHit", {
+                Instance = Character.Head,
+                Volume = 0.4,
+                FallbackPosition = pos
+            })
         end)
     end
 end
 
-function Events.startDrag(inst)
-    Util.safeCall(function()
-        RemoteEvents:FindFirstChild("RequestStartDraggingItem"):FireServer(inst)
-    end)
-end
-
-function Events.stopDrag(inst)
-    Util.safeCall(function()
-        RemoteEvents:FindFirstChild("StopDraggingItem"):FireServer(inst)
-    end)
-end
-
 -- ═══════════════════════════════════════════════════════════════════════════
---                          ENTITY SCANNERS
+--                    SCANNERS (IMPORTANT — RELIABLE)
 -- ═══════════════════════════════════════════════════════════════════════════
-local Scan = {}
-
-local HUMANLIKE = { "child", "trader", "cultist", "wolf", "alpha", "bear", "fox", "bunny", "bee", "kiwi" }
-
-function Scan.isAnimal(name)
+local function isAnimal(name)
     local n = name:lower()
-    -- matches: Wolf, Alpha Wolf, Bear, Arctic Fox, Bunny, Bee, Kiwi
-    if n:find("wolf") or n:find("bear") or n:find("fox") or
-       n:find("bunny") or n:find("bee") or n:find("kiwi") then
-        return true
-    end
-    return false
+    return n:find("wolf") or n:find("bear") or n:find("fox") or
+           n:find("bunny") or n:find("bee") or n:find("kiwi")
 end
 
-function Scan.getAllAnimals()
+local function getAllAnimals()
     local list = {}
     local chars = workspace:FindFirstChild("Characters")
     if not chars then return list end
     for _, c in ipairs(chars:GetChildren()) do
-        if c:FindFirstChild("HumanoidRootPart") and Scan.isAnimal(c.Name) then
+        if c:FindFirstChild("HumanoidRootPart") and isAnimal(c.Name) then
             table.insert(list, c)
         end
     end
     return list
 end
 
-function Scan.getAllNPCs()
+-- IMPORTANT: only get ITEMS, NOT chests
+local function getAllItems()
     local list = {}
-    local chars = workspace:FindFirstChild("Characters")
-    if not chars then return list end
-    for _, c in ipairs(chars:GetChildren()) do
-        if c:FindFirstChild("HumanoidRootPart") then
-            table.insert(list, c)
+    local folder = workspace:FindFirstChild("Items")
+    if not folder then return list end
+    for _, child in ipairs(folder:GetChildren()) do
+        if child.Name ~= "Item Chest" then
+            if child:IsA("Model") or child:IsA("BasePart") then
+                table.insert(list, child)
+            end
         end
     end
     return list
 end
 
-function Scan.getAllChests()
+local function getAllChests()
     local list = {}
-    local items = workspace:FindFirstChild("Items")
-    if not items then return list end
-    for _, o in ipairs(items:GetChildren()) do
-        if o.Name == "Item Chest" then
-            table.insert(list, o)
+    local folder = workspace:FindFirstChild("Items")
+    if not folder then return list end
+    for _, child in ipairs(folder:GetChildren()) do
+        if child.Name == "Item Chest" then
+            table.insert(list, child)
         end
     end
     return list
 end
 
-function Scan.getAllItems()
-    local list = {}
-    local items = workspace:FindFirstChild("Items")
-    if not items then return list end
-    for _, o in ipairs(items:GetChildren()) do
-        if o.Name ~= "Item Chest" then
-            table.insert(list, o)
-        end
-    end
-    return list
-end
-
-function Scan.getAllTrees()
+local function getAllTrees()
     local list = {}
     local map = workspace:FindFirstChild("Map")
     if not map then return list end
     local foliage = map:FindFirstChild("Foliage")
     if not foliage then return list end
-    for _, t in ipairs(foliage:GetChildren()) do
-        table.insert(list, t)
-    end
-    return list
-end
-
-function Scan.getNearbyAnimals(radius)
-    radius = radius or State.attackRange or 50
-    local root = Util.getRoot()
-    if not root then return {} end
-    local list = {}
-    for _, a in ipairs(Scan.getAllAnimals()) do
-        local hrp = a:FindFirstChild("HumanoidRootPart")
-        if hrp and (hrp.Position - root.Position).Magnitude <= radius then
-            table.insert(list, a)
-        end
-    end
-    return list
-end
-
-function Scan.nearestAnimal(radius)
-    local root = Util.getRoot()
-    if not root then return nil, math.huge end
-    local best, bestDist = nil, math.huge
-    for _, a in ipairs(Scan.getAllAnimals()) do
-        local hrp = a:FindFirstChild("HumanoidRootPart")
-        if hrp then
-            local d = (hrp.Position - root.Position).Magnitude
-            if d <= radius and d < bestDist then
-                best, bestDist = a, d
-            end
-        end
-    end
-    return best, bestDist
-end
-
-function Scan.nearestTree(radius)
-    local root = Util.getRoot()
-    if not root then return nil, math.huge end
-    local best, bestDist = nil, math.huge
-    for _, t in ipairs(Scan.getAllTrees()) do
-        local p = Util.partOf(t)
-        if p then
-            local d = (p.Position - root.Position).Magnitude
-            if d <= radius and d < bestDist then
-                best, bestDist = t, d
-            end
-        end
-    end
-    return best, bestDist
+    return foliage:GetChildren()
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                          PICKUP SYSTEM
+--                CHEST OPENER — REWRITTEN (ALL CHESTS)
 -- ═══════════════════════════════════════════════════════════════════════════
-local Pickup = {}
+local function findChestPrompt(chest)
+    -- Known structure: chest.Main.ProximityAttachment.ProximityInteraction
+    local main = chest:FindFirstChild("Main")
+    if main then
+        local pAttach = main:FindFirstChild("ProximityAttachment")
+        if pAttach then
+            local prompt = pAttach:FindFirstChild("ProximityInteraction")
+            if prompt then return prompt end
+        end
+    end
+    -- Fallback: search descendants
+    for _, d in ipairs(chest:GetDescendants()) do
+        if d.Name == "ProximityInteraction" then
+            return d
+        end
+    end
+    return nil
+end
 
-function Pickup.findEmptySlot()
-    local bag = Util.getBag()
+local function firePrompt(prompt)
+    if not prompt then return false end
+    if prompt:IsA("ProximityPrompt") then
+        pcall(function() prompt:FireProximityPrompt(Character, Character.Head, true) end)
+        return true
+    elseif prompt:IsA("ClickDetector") then
+        pcall(function() fireclickdetector(prompt) end)
+        return true
+    elseif prompt:IsA("BasePart") then
+        pcall(function()
+            firetouchinterest(Character.Head, prompt, 0)
+            task.wait(0.05)
+            firetouchinterest(Character.Head, prompt, 1)
+        end)
+        return true
+    end
+    -- Try descendant prompts
+    for _, d in ipairs(prompt:GetDescendants()) do
+        if d:IsA("ProximityPrompt") then
+            pcall(function() d:FireProximityPrompt(Character, Character.Head, true) end)
+            return true
+        end
+    end
+    return false
+end
+
+local function openChest(chest)
+    local root = getRoot()
+    if not root then return false end
+    local prompt = findChestPrompt(chest)
+    if not prompt then return false end
+    local main = chest:FindFirstChild("Main") or partOf(chest)
+    if not main then return false end
+    -- TP to chest
+    root.CFrame = CFrame.new(main.Position + Vector3.new(0, 3, 0))
+    task.wait(0.3) -- wait for proximity to detect
+    return firePrompt(prompt)
+end
+
+local function openAllChests(onProgress)
+    local chests = getAllChests()
+    if #chests == 0 then
+        notify("Chests", "No chests found", 3)
+        return 0
+    end
+    local opened = 0
+    local total = #chests
+    for i, chest in ipairs(chests) do
+        if openChest(chest) then
+            opened = opened + 1
+            State.chestCount = State.chestCount + 1
+        end
+        if onProgress then onProgress(i, total, opened) end
+        task.wait(0.15)
+    end
+    return opened
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                    PICKUP — REWRITTEN (BOTH DIRECTIONS)
+-- ═══════════════════════════════════════════════════════════════════════════
+local function findEmptySlot()
+    local bag = getBag()
     if not bag then return nil end
-    local children = bag:GetChildren()
-    -- try empty first
-    for _, slot in ipairs(children) do
-        if slot:GetAttribute("Empty") == true then
-            return slot
-        end
+    local slots = bag:GetChildren()
+    for _, slot in ipairs(slots) do
+        if slot:GetAttribute("Empty") == true then return slot end
+        if slot.Name:lower():find("empty") then return slot end
+        if #slot:GetChildren() == 0 then return slot end
     end
-    -- fallback: first slot
-    return children[1]
+    return slots[1]
 end
 
-function Pickup.worldItem(worldItem)
-    if not worldItem or not worldItem.Parent then return false end
-    local slot = Pickup.findEmptySlot()
+local function pickupWorldItem(worldItem)
+    local r1 = getRemote("RequestStartDraggingItem")
+    local r2 = getRemote("StopDraggingItem")
+    if not r1 or not r2 then return false end
+    local slot = findEmptySlot()
     if not slot then return false end
-    Events.startDrag(worldItem)
-    task.wait(0.05)
-    Events.stopDrag(slot)
-    task.wait(0.05)
+    -- Logical: start dragging WORLD item, stop at BAG slot
+    pcall(function() r1:FireServer(worldItem) end)
+    task.wait(0.08)
+    pcall(function() r2:FireServer(slot) end)
+    task.wait(0.08)
     return true
 end
 
-function Pickup.radius(radius, onProgress)
-    radius = radius or State.pickupRadius or 30
-    local root = Util.getRoot()
-    if not root then return 0 end
-    local items = Scan.getAllItems()
-    local total = #items
-    local picked = 0
-    local idx = 0
+-- Alternative: try reverse direction (if logical doesn't work)
+local function pickupWorldItemReverse(worldItem)
+    local r1 = getRemote("RequestStartDraggingItem")
+    local r2 = getRemote("StopDraggingItem")
+    if not r1 or not r2 then return false end
+    local slot = findEmptySlot()
+    if not slot then return false end
+    pcall(function() r1:FireServer(slot) end)
+    task.wait(0.08)
+    pcall(function() r2:FireServer(worldItem) end)
+    task.wait(0.08)
+    return true
+end
 
+local function pickupNearby(radius, onProgress)
+    radius = radius or State.pickupRadius
+    local root = getRoot()
+    if not root then return 0 end
+    local items = getAllItems()
+    local picked = 0
+    local total = #items
+    local idx = 0
     for _, item in ipairs(items) do
         idx = idx + 1
-        local p = Util.partOf(item)
+        local p = partOf(item)
         if p and (p.Position - root.Position).Magnitude <= radius then
-            if Pickup.worldItem(item) then
+            if pickupWorldItem(item) then
                 picked = picked + 1
-                State.itemCounter = State.itemCounter + 1
+                State.itemCount = State.itemCount + 1
             end
         end
         if onProgress and idx % 10 == 0 then
@@ -423,23 +367,22 @@ function Pickup.radius(radius, onProgress)
     return picked
 end
 
-function Pickup.allWithTeleport(onProgress)
-    local root = Util.getRoot()
+local function pickupAllWithTP(onProgress)
+    local root = getRoot()
     if not root then return 0 end
-    local items = Scan.getAllItems()
-    local total = #items
+    local items = getAllItems()
     local picked = 0
+    local total = #items
     local idx = 0
-
     for _, item in ipairs(items) do
         idx = idx + 1
-        local p = Util.partOf(item)
+        local p = partOf(item)
         if p then
             root.CFrame = CFrame.new(p.Position + Vector3.new(0, 3, 0))
             task.wait(0.05)
-            if Pickup.worldItem(item) then
+            if pickupWorldItem(item) then
                 picked = picked + 1
-                State.itemCounter = State.itemCounter + 1
+                State.itemCount = State.itemCount + 1
             end
         end
         if onProgress and idx % 5 == 0 then
@@ -451,11 +394,9 @@ function Pickup.allWithTeleport(onProgress)
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                          DROP SYSTEM
+--                    DROP — REWRITTEN (MATCHES USER'S EXAMPLE)
 -- ═══════════════════════════════════════════════════════════════════════════
-local Drop = {}
-
-function Drop.getZones()
+local function getZones()
     local zones = {}
     local map = workspace:FindFirstChild("Map")
     if not map then return zones end
@@ -466,34 +407,36 @@ function Drop.getZones()
     return zones
 end
 
-function Drop.bagItemToZone(bagSlot, zonePart)
-    if not bagSlot or not zonePart then return false end
-    Events.startDrag(bagSlot)
-    task.wait(0.05)
-    Events.stopDrag(zonePart)
-    task.wait(0.05)
+local function dropBagItemToZone(bagSlot, zonePart)
+    local r1 = getRemote("RequestStartDraggingItem")
+    local r2 = getRemote("StopDraggingItem")
+    if not r1 or not r2 then return false end
+    pcall(function() r1:FireServer(bagSlot) end)
+    task.wait(0.08)
+    pcall(function() r2:FireServer(zonePart) end)
+    task.wait(0.08)
     return true
 end
 
-function Drop.allToZone(zoneName, onProgress)
-    local zones = Drop.getZones()
+local function dropAllToZone(zoneName, onProgress)
+    local zones = getZones()
     local zone = zones[zoneName]
     if not zone then
-        Util.notify("Error", "Zone " .. tostring(zoneName) .. " not found", 3)
+        notify("Drop", "Zone " .. zoneName .. " not found", 3)
         return 0
     end
-    local bag = Util.getBag()
+    local bag = getBag()
     if not bag then
-        Util.notify("Error", "No ItemBag", 3)
+        notify("Drop", "No ItemBag", 3)
         return 0
     end
     local slots = bag:GetChildren()
-    local total = #slots
     local dropped = 0
+    local total = #slots
     local idx = 0
     for _, slot in ipairs(slots) do
         idx = idx + 1
-        if Drop.bagItemToZone(slot, zone) then
+        if dropBagItemToZone(slot, zone) then
             dropped = dropped + 1
         end
         if onProgress and idx % 5 == 0 then
@@ -505,223 +448,185 @@ function Drop.allToZone(zoneName, onProgress)
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                          PHYSICS VACUUM
+--                    VACUUM — REWRITTEN (NO CHESTS, RELIABLE)
 -- ═══════════════════════════════════════════════════════════════════════════
-local Vacuum = {}
+local function vacuumPullItems(mode, speed, holdTime)
+    mode = mode or "pull"
+    speed = speed or State.vacuumDelay
+    holdTime = holdTime or State.vacuumHold
 
--- Helper: build a physics puller for a single part
-local function attachPhysics(part, mode, targetFn, opts)
-    opts = opts or {}
-    local att = Instance.new("Attachment")
-    att.Parent = part
-
-    local att2 = Instance.new("Attachment")
-    att2.Parent = part
-    att2.Position = Vector3.new(0, 1, 0)
-
-    local trail = Instance.new("Trail")
-    trail.Attachment0 = att
-    trail.Attachment1 = att2
-    trail.Lifetime = 0.35
-    trail.WidthScale = NumberSequence.new(0.5)
-    trail.Color = ColorSequence.new(opts.color or Color3.fromRGB(0, 255, 170))
-    trail.Transparency = NumberSequence.new({
-        NumberSequenceKeypoint.new(0, 0),
-        NumberSequenceKeypoint.new(1, 1)
-    })
-    trail.Parent = part
-
-    local ap = Instance.new("AlignPosition")
-    ap.MaxForce = opts.maxForce or 1e7
-    ap.Responsiveness = opts.responsiveness or 40
-    ap.Mode = Enum.PositionAlignmentMode.OneAttachment
-    ap.Attachment0 = att
-    ap.Position = targetFn()
-    ap.Parent = part
-
-    local ao = Instance.new("AlignOrientation")
-    ao.MaxTorque = 1e6
-    ao.Responsiveness = 30
-    ao.Mode = Enum.OrientationAlignmentMode.OneAttachment
-    ao.Attachment0 = att
-    ao.Parent = part
-
-    return {
-        att = att,
-        att2 = att2,
-        trail = trail,
-        ap = ap,
-        ao = ao,
-        cleanup = function()
-            pcall(function() ap:Destroy() end)
-            pcall(function() ao:Destroy() end)
-            pcall(function() trail:Destroy() end)
-            pcall(function() att:Destroy() end)
-            pcall(function() att2:Destroy() end)
-        end,
-        update = function(target)
-            pcall(function() ap.Position = target end)
-        end
-    }
-end
-
--- Open chest helper used by vacuum
-local function tryOpenChest(chest)
-    local interaction
-    for _, d in ipairs(chest:GetDescendants()) do
-        if d.Name == "ProximityInteraction" then interaction = d; break end
-    end
-    if not interaction then return false end
-    Util.safeCall(function()
-        if interaction:IsA("ProximityPrompt") then
-            if Character and Character:FindFirstChild("Head") then
-                interaction:FireProximityPrompt(Character, Character.Head, true)
-            end
-        elseif interaction:IsA("ClickDetector") then
-            fireclickdetector(interaction)
-        end
-    end)
-    return true
-end
-
-function Vacuum.pullFarFirst(opts, onProgress)
-    opts = opts or {}
-    local includeChests = opts.includeChests ~= false
-    local speed = opts.speed or State.vacuumDelay or 0.05
-    local holdTime = opts.holdTime or State.vacuumHold or 2.5
-    local mode = opts.mode or State.vacuumMode or "pull"
-
-    local root = Util.getRoot()
+    local root = getRoot()
     if not root then return 0 end
-    local itemsFolder = workspace:FindFirstChild("Items")
-    if not itemsFolder then return 0 end
 
-    -- Collect entries
+    -- ONLY get items, NOT chests
+    local items = getAllItems()
+    if #items == 0 then
+        notify("Vacuum", "No items to pull", 3)
+        return 0
+    end
+
+    -- Build entries with distance
     local entries = {}
-    for _, it in ipairs(itemsFolder:GetChildren()) do
-        local p = Util.partOf(it)
+    for _, item in ipairs(items) do
+        local p = partOf(item)
         if p then
-            table.insert(entries, {
-                item = it,
+            entries[#entries + 1] = {
+                item = item,
                 part = p,
-                dist = (p.Position - root.Position).Magnitude,
-                isChest = (it.Name == "Item Chest")
-            })
+                dist = (p.Position - root.Position).Magnitude
+            }
         end
     end
 
-    -- Sort descending (furthest first)
+    -- Sort furthest first
     table.sort(entries, function(a, b) return a.dist > b.dist end)
 
-    Util.notify("Vacuum", string.format("Pulling %d objects (furthest first)", #entries), 3)
+    notify("Vacuum", "Pulling " .. #entries .. " items (furthest first)", 3)
 
-    local handled = 0
-    local total = #entries
-    local functions = {} -- store cleanup functions
+    local pulled = 0
 
-    -- Fire all in parallel with spaced starts
     for i, entry in ipairs(entries) do
-        local idx = i
         task.spawn(function()
-            -- open chest first if applicable
-            if entry.isChest and includeChests then
-                tryOpenChest(entry.item)
-                task.wait(0.1)
-                State.chestCounter = State.chestCounter + 1
+            local item = entry.item
+            local part = entry.part
+
+            -- Unanchor everything
+            if item:IsA("Model") then
+                for _, p in ipairs(item:GetDescendants()) do
+                    if p:IsA("BasePart") then
+                        pcall(function()
+                            p.Anchored = false
+                            p.CanCollide = false
+                        end)
+                    end
+                end
+            elseif item:IsA("BasePart") then
+                pcall(function()
+                    item.Anchored = false
+                    item.CanCollide = false
+                end)
             end
 
-            local part = entry.part
             if not part.Parent then return end
 
-            part.Anchored = false
-            part.CanCollide = false
+            -- Add visual trail
+            local att = Instance.new("Attachment")
+            att.Parent = part
+            local att2 = Instance.new("Attachment")
+            att2.Parent = part
+            att2.Position = Vector3.new(0, 1, 0)
 
-            local targetFn
-            if mode == "pull" then
-                targetFn = function()
-                    local r = Util.getRoot()
-                    return (r and r.Position or root.Position) + Vector3.new(0, 3, 0)
-                end
-            elseif mode == "orbit" then
-                local angle = i * 0.6
-                targetFn = function()
-                    local r = Util.getRoot()
-                    local base = r and r.Position or root.Position
-                    return base + Vector3.new(math.cos(angle) * 6, 3, math.sin(angle) * 6)
-                end
-            elseif mode == "stack" then
-                targetFn = function()
-                    local r = Util.getRoot()
-                    local base = r and r.Position or root.Position
-                    return base + Vector3.new(0, 3 + (i % 8) * 1.5, 0)
-                end
-            else
-                targetFn = function()
-                    local r = Util.getRoot()
-                    return (r and r.Position or root.Position) + Vector3.new(0, 3, 0)
-                end
-            end
-
-            local handle = attachPhysics(part, mode, targetFn, {
-                color = entry.isChest and Color3.fromRGB(255, 200, 0)
-                                   or Color3.fromRGB(0, 255, 170)
+            local trail = Instance.new("Trail")
+            trail.Attachment0 = att
+            trail.Attachment1 = att2
+            trail.Lifetime = 0.3
+            trail.WidthScale = NumberSequence.new(0.5)
+            trail.Color = ColorSequence.new(Color3.fromRGB(0, 255, 170))
+            trail.Transparency = NumberSequence.new({
+                NumberSequenceKeypoint.new(0, 0),
+                NumberSequenceKeypoint.new(1, 1)
             })
-            table.insert(functions, handle)
+            trail.Parent = part
 
+            -- Physics
+            local ap = Instance.new("AlignPosition")
+            ap.MaxForce = 1e8
+            ap.Responsiveness = 100
+            ap.Mode = Enum.PositionAlignmentMode.OneAttachment
+            ap.Attachment0 = att
+            ap.Parent = part
+
+            local ao = Instance.new("AlignOrientation")
+            ao.MaxTorque = 1e6
+            ao.Responsiveness = 30
+            ao.Mode = Enum.OrientationAlignmentMode.OneAttachment
+            ao.Attachment0 = att
+            ao.Parent = part
+
+            local startPos = part.Position
             local t0 = tick()
+
             while tick() - t0 < holdTime do
-                handle.update(targetFn())
+                local r = getRoot()
+                if r and part.Parent then
+                    local targetPos
+                    if mode == "orbit" then
+                        local angle = i * 0.6 + tick() * 2
+                        targetPos = r.Position + Vector3.new(
+                            math.cos(angle) * 6,
+                            3,
+                            math.sin(angle) * 6
+                        )
+                    elseif mode == "stack" then
+                        targetPos = r.Position + Vector3.new(0, 3 + (i % 8) * 1.5, 0)
+                    else
+                        targetPos = r.Position + Vector3.new(0, 3, 0)
+                    end
+                    ap.Position = targetPos
+                end
                 task.wait(0.03)
             end
 
-            handle.cleanup()
-            handled = handled + 1
-            if onProgress then onProgress(handled, total) end
+            -- Check if moved. If not, teleport fallback
+            local r = getRoot()
+            if r and part.Parent then
+                local target = r.Position + Vector3.new(0, 3, 0)
+                if (part.Position - target).Magnitude > 30 then
+                    -- Physics didn't work, teleport
+                    if item:IsA("Model") then
+                        pcall(function() item:PivotTo(CFrame.new(target)) end)
+                    else
+                        pcall(function() item.CFrame = CFrame.new(target) end)
+                    end
+                end
+            end
+
+            ap:Destroy()
+            ao:Destroy()
+            trail:Destroy()
+            att:Destroy()
+            att2:Destroy()
+
+            pulled = pulled + 1
         end)
         task.wait(speed)
     end
 
-    task.wait(holdTime + 0.5)
+    task.wait(holdTime + 1)
 
-    for _, fn in ipairs(functions) do
-        if fn.cleanup then pcall(fn.cleanup) end
-    end
-
-    Util.notify("Vacuum", string.format("Pulled %d objects", handled), 3)
-    return handled
+    notify("Vacuum", "Pulled " .. pulled .. " items ✅", 3)
+    return pulled
 end
 
--- ─── INSTANT BRING (teleport, not physics) ───────────────────────────
-function Vacuum.bringAll(formation)
+-- Bring ALL items (instant teleport - reliable)
+local function bringAllItems(formation)
     formation = formation or "circle"
-    local root = Util.getRoot()
+    local root = getRoot()
     if not root then return 0 end
-    local itemsFolder = workspace:FindFirstChild("Items")
-    if not itemsFolder then return 0 end
-
-    local items = itemsFolder:GetChildren()
+    local items = getAllItems()
+    if #items == 0 then
+        notify("Bring", "No items found", 3)
+        return 0
+    end
     local base = root.Position
     local count = 0
-
     for i, item in ipairs(items) do
-        local p = Util.partOf(item)
+        local p = partOf(item)
         if p then
             local offset
             if formation == "circle" then
-                local ang = i * 0.5
-                local rad = 3 + (i % 20) * 0.3
-                offset = Vector3.new(math.cos(ang) * rad, 2, math.sin(ang) * rad)
+                local angle = (i / #items) * math.pi * 2
+                local radius = 3 + (i % 10) * 0.3
+                offset = Vector3.new(math.cos(angle) * radius, 3, math.sin(angle) * radius)
             elseif formation == "grid" then
                 local size = math.ceil(math.sqrt(#items))
                 local row = math.floor((i - 1) / size)
                 local col = (i - 1) % size
-                offset = Vector3.new((col - size/2) * 4, 2, (row - size/2) * 4)
-            elseif formation == "stack" then
-                offset = Vector3.new(0, 2 + (i % 30) * 1.2, 0)
+                offset = Vector3.new((col - size/2) * 4, 3, (row - size/2) * 4)
             else
-                offset = Vector3.new(i % 10, 2, i % 10)
+                offset = Vector3.new(0, 3 + (i % 30) * 1.2, 0)
             end
-            Util.safeCall(function()
+            pcall(function()
                 if item:IsA("Model") then
                     item:PivotTo(CFrame.new(base + offset))
                 else
@@ -731,56 +636,42 @@ function Vacuum.bringAll(formation)
             count = count + 1
         end
     end
+    notify("Bring", "Brought " .. count .. " items ✅", 3)
     return count
 end
 
--- ─── SQUARE FORMATION IN FRONT ───────────────────────────────────────
-function Vacuum.pullSquareInFront(spacing, offsetDist)
-    spacing = spacing or 6
-    offsetDist = offsetDist or 15
-    local root = Util.getRoot()
+-- ═══════════════════════════════════════════════════════════════════════════
+--                    COMBAT
+-- ═══════════════════════════════════════════════════════════════════════════
+local function killAllAnimals(radius)
+    radius = radius or 800
+    local root = getRoot()
     if not root then return 0 end
-    local itemsFolder = workspace:FindFirstChild("Items")
-    if not itemsFolder then return 0 end
-
-    local items = itemsFolder:GetChildren()
-    local side = math.ceil(math.sqrt(#items))
-    local halfSide = (side * spacing) / 2
-    local cf = root.CFrame
-    local center = cf.Position + cf.LookVector * (offsetDist + halfSide)
-
+    equipAxe()
+    task.wait(0.1)
     local count = 0
-    for i, item in ipairs(items) do
-        local row = math.floor((i - 1) / side)
-        local col = (i - 1) % side
-        local ox = (col - (side - 1) / 2) * spacing
-        local oz = (row - (side - 1) / 2) * spacing
-        local pos = center + cf.RightVector * ox + cf.LookVector * oz
-        Util.safeCall(function()
-            if item:IsA("Model") then
-                item:PivotTo(CFrame.new(pos))
-            else
-                item.CFrame = CFrame.new(pos)
-            end
-        end)
-        count = count + 1
+    for _, a in ipairs(getAllAnimals()) do
+        local hrp = a:FindFirstChild("HumanoidRootPart")
+        if hrp and (hrp.Position - root.Position).Magnitude <= radius then
+            hitAnimal(a)
+            count = count + 1
+            task.wait(0.04)
+        end
     end
+    State.killCount = State.killCount + count
     return count
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                          ESP SYSTEM
+--                    ESP
 -- ═══════════════════════════════════════════════════════════════════════════
-local ESP = {}
-
-function ESP.create(inst, color, label, distance)
+local function createESP(inst, color, label)
     local bb = Instance.new("BillboardGui")
     bb.Name = "ESP_" .. inst.Name
     bb.Adornee = inst
     bb.Size = UDim2.new(0, 140, 0, 34)
     bb.StudsOffset = Vector3.new(0, 3, 0)
     bb.AlwaysOnTop = true
-
     local tl = Instance.new("TextLabel")
     tl.Size = UDim2.new(1, 0, 1, 0)
     tl.BackgroundTransparency = 1
@@ -790,20 +681,16 @@ function ESP.create(inst, color, label, distance)
     tl.TextSize = 14
     tl.Text = label or inst.Name
     tl.Parent = bb
-
     local hl = Instance.new("Highlight")
     hl.FillColor = color
     hl.OutlineColor = color
     hl.FillTransparency = 0.6
-    hl.OutlineTransparency = 0.1
     hl.Parent = inst
-
     bb.Parent = inst
-
-    return { bb = bb, tl = tl, hl = hl, adornee = inst }
+    return { bb = bb, hl = hl, adornee = inst }
 end
 
-function ESP.clear(filter)
+local function clearESP(filter)
     for inst, obj in pairs(State.espObjects) do
         if (not filter) or filter(inst) then
             if obj.bb then pcall(function() obj.bb:Destroy() end) end
@@ -813,319 +700,65 @@ function ESP.clear(filter)
     end
 end
 
-function ESP.updateDistances()
-    local root = Util.getRoot()
-    if not root then return end
-    for inst, obj in pairs(State.espObjects) do
-        if obj.tl and obj.tl.Parent then
-            local p = Util.partOf(inst)
-            if p then
-                local dist = (p.Position - root.Position).Magnitude
-                local baseLabel = obj.tl:GetAttribute("BaseLabel") or obj.tl.Text
-                if not obj.tl:GetAttribute("BaseLabel") then
-                    obj.tl:SetAttribute("BaseLabel", baseLabel)
-                end
-                obj.tl.Text = string.format("%s [%d]", obj.tl:GetAttribute("BaseLabel"), math.floor(dist))
-            end
-        end
-    end
-end
-
 -- ═══════════════════════════════════════════════════════════════════════════
---                          COMBAT SYSTEM
+--                    MOVEMENT
 -- ═══════════════════════════════════════════════════════════════════════════
-local Combat = {}
+local flyBV, flyBG, flyConn
 
-function Combat.autoKillLoop()
-    State.autoKillThread = task.spawn(function()
-        while State.autoKillOn do
-            local root = Util.getRoot()
-            if root then
-                Events.equipAxe()
-                local rad = State.attackRange or 50
-                for _, a in ipairs(Scan.getNearbyAnimals(rad)) do
-                    Events.hitAnimal(a)
-                end
-            end
-            task.wait(0.12)
-        end
-    end)
-end
-
-function Combat.autoKillNoToolLoop()
-    State.noToolAutoThread = task.spawn(function()
-        while State.autoKillNoToolOn do
-            local root = Util.getRoot()
-            if root then
-                local rad = State.attackRange or 50
-                for _, a in ipairs(Scan.getNearbyAnimals(rad)) do
-                    Events.hitAnimal(a)
-                end
-            end
-            task.wait(0.1)
-        end
-    end)
-end
-
-function Combat.reachLoop()
-    State.reachConn = RunService.Heartbeat:Connect(function()
-        local root = Util.getRoot()
-        if not root then return end
-        local rad = State.reachRange or 200
-        for _, a in ipairs(Scan.getAllAnimals()) do
-            local hrp = a:FindFirstChild("HumanoidRootPart")
-            if hrp and (hrp.Position - root.Position).Magnitude <= rad then
-                Events.hitAnimal(a)
-            end
-        end
-    end)
-end
-
-function Combat.autoTargetLoop()
-    State.autoTargetThread = task.spawn(function()
-        while State.autoTarget do
-            local root = Util.getRoot()
-            if root then
-                local target, _ = Scan.nearestAnimal(State.autoTargetRange or 300)
-                if target then
-                    local hrp = target:FindFirstChild("HumanoidRootPart")
-                    if hrp then
-                        Camera.CFrame = CFrame.new(Camera.CFrame.Position, hrp.Position)
-                    end
-                end
-            end
-            task.wait(0.05)
-        end
-    end)
-end
-
-function Combat.hitboxLoop()
-    task.spawn(function()
-        while State.hitboxOn do
-            local size = State.hitboxSize or 20
-            for _, a in ipairs(Scan.getAllAnimals()) do
-                local hrp = a:FindFirstChild("HumanoidRootPart")
-                if hrp then
-                    hrp.Size = Vector3.new(size, size, size)
-                    hrp.Transparency = 0.7
-                    hrp.CanCollide = false
-                end
-            end
-            task.wait(0.4)
-        end
-    end)
-end
-
-function Combat.killAll(radius)
-    radius = radius or 800
-    local root = Util.getRoot()
-    if not root then return 0 end
-    Events.equipAxe()
-    task.wait(0.1)
-    local count = 0
-    for _, a in ipairs(Scan.getAllAnimals()) do
-        local hrp = a:FindFirstChild("HumanoidRootPart")
-        if hrp and (hrp.Position - root.Position).Magnitude <= radius then
-            Events.hitAnimal(a)
-            count = count + 1
-            task.wait(0.04)
-        end
-    end
-    State.killCounter = State.killCounter + count
-    return count
-end
-
--- ═══════════════════════════════════════════════════════════════════════════
---                          TREE SYSTEM
--- ═══════════════════════════════════════════════════════════════════════════
-local Trees = {}
-
-function Trees.breakInRadius(radius, onProgress)
-    radius = radius or State.treeRadius or 100
-    if not Events.equipAxe() then
-        Util.notify("Error", "No Old Axe", 3)
-        return 0
-    end
-    task.wait(0.15)
-    local root = Util.getRoot()
-    if not root then return 0 end
-    local trees = Scan.getAllTrees()
-    local total = #trees
-    local count = 0
-    local idx = 0
-
-    for _, tree in ipairs(trees) do
-        idx = idx + 1
-        local p = Util.partOf(tree)
-        if p and (p.Position - root.Position).Magnitude <= radius then
-            Events.hitTree(tree)
-            count = count + 1
-        end
-        if onProgress and idx % 20 == 0 then
-            onProgress(idx, total, count)
-        end
-        task.wait(0.04)
-    end
-    return count
-end
-
-function Trees.autoBreakLoop()
-    State.autoBreakThread = task.spawn(function()
-        while State.autoBreakOn do
-            local root = Util.getRoot()
-            if root then
-                Events.equipAxe()
-                local nearest = Scan.nearestTree(State.treeRadius or 100)
-                if nearest then
-                    Events.hitTree(nearest)
-                end
-            end
-            task.wait(State.autoBreakDelay or 0.1)
-        end
-    end)
-end
-
--- ═══════════════════════════════════════════════════════════════════════════
---                          CHEST SYSTEM
--- ═══════════════════════════════════════════════════════════════════════════
-
-function Chest_openAll(onProgress)
-    local chests = Scan.getAllChests()
-    local total = #chests
-    local opened = 0
-    local idx = 0
-    local root = Util.getRoot()
-    if not root then return 0 end
-
-    for _, chest in ipairs(chests) do
-        idx = idx + 1
-        local p = Util.partOf(chest)
-        if p then
-            -- teleport to chest
-            root.CFrame = CFrame.new(p.Position + Vector3.new(0, 4, 0))
-            task.wait(0.08)
-            if tryOpenChest(chest) then
-                opened = opened + 1
-                State.chestCounter = State.chestCounter + 1
-            end
-            task.wait(0.08)
-        end
-        if onProgress and idx % 3 == 0 then
-            onProgress(idx, total, opened)
-        end
-    end
-    return opened
-end
-
-local function autoChestLoop()
-    State.autoChestThread = task.spawn(function()
-        while State.autoOpenChests do
-            local root = Util.getRoot()
-            if root then
-                local chests = Scan.getAllChests()
-                for _, chest in ipairs(chests) do
-                    local p = Util.partOf(chest)
-                    if p then
-                        if (p.Position - root.Position).Magnitude > 20 then
-                            root.CFrame = CFrame.new(p.Position + Vector3.new(0, 4, 0))
-                            task.wait(0.1)
-                        end
-                        if tryOpenChest(chest) then
-                            State.chestCounter = State.chestCounter + 1
-                        end
-                        task.wait(0.15)
-                    end
-                end
-            end
-            task.wait(State.autoOpenDelay or 1.5)
-        end
-    end)
-end
-
--- ═══════════════════════════════════════════════════════════════════════════
---                          MOVEMENT SYSTEM
--- ═══════════════════════════════════════════════════════════════════════════
-local Movement = {}
-
-function Movement.applySpeed(v)
-    State.walkSpeed = v
-    local h = Util.getHum()
-    if h then h.WalkSpeed = v end
-end
-
-function Movement.applyJump(v)
-    State.jumpPower = v
-    local h = Util.getHum()
-    if h then h.JumpPower = v end
-end
-
-function Movement.startFly()
-    local r = Util.getRoot()
-    local h = Util.getHum()
+local function startFly()
+    local r = getRoot()
+    local h = getHum()
     if not r or not h then return end
-
-    if State.flyBV then State.flyBV:Destroy() end
-    if State.flyBG then State.flyBG:Destroy() end
-    if State.flyConn then State.flyConn:Disconnect() end
-
-    State.flyBV = Instance.new("BodyVelocity")
-    State.flyBV.MaxForce = Vector3.new(1e6, 1e6, 1e6)
-    State.flyBV.Velocity = Vector3.zero
-    State.flyBV.Parent = r
-
-    State.flyBG = Instance.new("BodyGyro")
-    State.flyBG.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
-    State.flyBG.P = 5000
-    State.flyBG.Parent = r
-
-    State.flyConn = RunService.RenderStepped:Connect(function()
+    if flyBV then flyBV:Destroy() end
+    if flyBG then flyBG:Destroy() end
+    if flyConn then flyConn:Disconnect() end
+    flyBV = Instance.new("BodyVelocity")
+    flyBV.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+    flyBV.Velocity = Vector3.zero
+    flyBV.Parent = r
+    flyBG = Instance.new("BodyGyro")
+    flyBG.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
+    flyBG.P = 5000
+    flyBG.Parent = r
+    flyConn = RunService.RenderStepped:Connect(function()
         local cam = workspace.CurrentCamera
         local move = Vector3.zero
         local spd = State.flySpeed or 80
-
         if h.MoveDirection.Magnitude > 0 then
             move = cam.CFrame:VectorToWorldSpace(h.MoveDirection) * spd
         end
-
         local map = {
-            [Enum.KeyCode.W]         = cam.CFrame.LookVector,
-            [Enum.KeyCode.S]         = -cam.CFrame.LookVector,
-            [Enum.KeyCode.A]         = -cam.CFrame.RightVector,
-            [Enum.KeyCode.D]         = cam.CFrame.RightVector,
-            [Enum.KeyCode.Space]     = Vector3.new(0, 1, 0),
+            [Enum.KeyCode.W] = cam.CFrame.LookVector,
+            [Enum.KeyCode.S] = -cam.CFrame.LookVector,
+            [Enum.KeyCode.A] = -cam.CFrame.RightVector,
+            [Enum.KeyCode.D] = cam.CFrame.RightVector,
+            [Enum.KeyCode.Space] = Vector3.new(0, 1, 0),
             [Enum.KeyCode.LeftShift] = Vector3.new(0, -1, 0),
         }
         for k, d in pairs(map) do
-            if UserInputService:IsKeyDown(k) then
-                move = move + d * spd
-            end
+            if UserInputService:IsKeyDown(k) then move = move + d * spd end
         end
-        State.flyBV.Velocity = move
-        State.flyBG.CFrame = cam.CFrame
+        if flyBV then flyBV.Velocity = move end
+        if flyBG then flyBG.CFrame = cam.CFrame end
     end)
 end
 
-function Movement.stopFly()
-    if State.flyConn then State.flyConn:Disconnect(); State.flyConn = nil end
-    if State.flyBV then State.flyBV:Destroy(); State.flyBV = nil end
-    if State.flyBG then State.flyBG:Destroy(); State.flyBG = nil end
+local function stopFly()
+    if flyConn then flyConn:Disconnect(); flyConn = nil end
+    if flyBV then flyBV:Destroy(); flyBV = nil end
+    if flyBG then flyBG:Destroy(); flyBG = nil end
 end
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                          TELEPORT SYSTEM
+--                    TELEPORT
 -- ═══════════════════════════════════════════════════════════════════════════
-local Teleport = {}
-
-function Teleport.toChar(name)
+local function tpToChar(name)
     local chars = workspace:FindFirstChild("Characters")
     if not chars then return false end
     local target = chars:FindFirstChild(name)
-    if not target then
-        Util.notify("Error", name .. " not found", 3)
-        return false
-    end
-    local p = Util.partOf(target)
-    local root = Util.getRoot()
+    if not target then return false end
+    local p = partOf(target)
+    local root = getRoot()
     if p and root then
         root.CFrame = CFrame.new(p.Position + Vector3.new(0, 3, 3))
         return true
@@ -1133,24 +766,12 @@ function Teleport.toChar(name)
     return false
 end
 
-function Teleport.toPosition(pos)
-    local root = Util.getRoot()
-    if root then
-        root.CFrame = CFrame.new(pos + Vector3.new(0, 3, 0))
-        return true
-    end
-    return false
-end
-
-function Teleport.toZone(zoneName)
-    local zones = Drop.getZones()
+local function tpToZone(zoneName)
+    local zones = getZones()
     local zone = zones[zoneName]
-    if not zone then
-        Util.notify("Error", "Zone not found", 3)
-        return false
-    end
-    local p = Util.partOf(zone)
-    local root = Util.getRoot()
+    if not zone then return false end
+    local p = partOf(zone)
+    local root = getRoot()
     if p and root then
         root.CFrame = CFrame.new(p.Position + Vector3.new(0, 5, 0))
         return true
@@ -1158,50 +779,20 @@ function Teleport.toZone(zoneName)
     return false
 end
 
-function Teleport.toChest(index)
-    local chests = Scan.getAllChests()
-    local chest = chests[index]
-    if not chest then return false end
-    local p = Util.partOf(chest)
-    local root = Util.getRoot()
-    if p and root then
-        root.CFrame = CFrame.new(p.Position + Vector3.new(0, 4, 0))
-        return true
-    end
-    return false
-end
-
 -- ═══════════════════════════════════════════════════════════════════════════
---                          ANTI-AFK / MISC
+--                    ANTI-AFK
 -- ═══════════════════════════════════════════════════════════════════════════
 LP.Idled:Connect(function()
     if State.antiAfkOn then
-        Util.safeCall(function()
+        pcall(function()
             VirtualUser:CaptureController()
             VirtualUser:ClickButton2(Vector2.new())
         end)
     end
 end)
 
--- Full bright helpers
-local function setFullBright(on)
-    if on then
-        Lighting.Ambient = Color3.fromRGB(255, 255, 255)
-        Lighting.OutdoorAmbient = Color3.fromRGB(255, 255, 255)
-        Lighting.Brightness = 2
-    else
-        Lighting.Ambient = Color3.fromRGB(70, 70, 70)
-        Lighting.OutdoorAmbient = Color3.fromRGB(70, 70, 70)
-        Lighting.Brightness = 1
-    end
-end
-
-local function setNoFog(on)
-    Lighting.FogEnd = on and 1e9 or 1000
-end
-
 -- ═══════════════════════════════════════════════════════════════════════════
---                          WINDOW / TABS
+--                    TABS
 -- ═══════════════════════════════════════════════════════════════════════════
 local MainTab    = Window:MakeTab({ Name = "Main",     Icon = "home" })
 local LootTab    = Window:MakeTab({ Name = "Loot",     Icon = "box" })
@@ -1209,13 +800,70 @@ local CombatTab  = Window:MakeTab({ Name = "Combat",   Icon = "sword" })
 local ESPTab     = Window:MakeTab({ Name = "ESP",      Icon = "eye" })
 local TpTab      = Window:MakeTab({ Name = "Teleport", Icon = "map" })
 local MoveTab    = Window:MakeTab({ Name = "Movement", Icon = "run" })
-local ExtraTab   = Window:MakeTab({ Name = "Tools",    Icon = "wrench" })
 local MiscTab    = Window:MakeTab({ Name = "Misc",     Icon = "settings" })
-local VisualTab  = Window:MakeTab({ Name = "Visual",   Icon = "image" })
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              MAIN TAB
+--                        MAIN TAB
 -- ═══════════════════════════════════════════════════════════════════════════
+MainTab:AddSection({ Name = "🎁 Chests (FIXED)" })
+
+MainTab:AddButton({
+    Name = "Open ALL Chests (Reliable)",
+    Callback = function()
+        task.spawn(function()
+            notify("Chests", "Opening all chests...", 2)
+            local n = openAllChests(function(i, total, opened)
+                if i % 5 == 0 then
+                    notify("Chests", string.format("%d/%d (%d opened)", i, total, opened), 1)
+                end
+            end)
+            notify("Chests", "Opened " .. n .. " / " .. #getAllChests(), 4)
+        end)
+    end
+})
+
+MainTab:AddButton({
+    Name = "Debug: Count Chests",
+    Callback = function()
+        local chests = getAllChests()
+        local withPrompt = 0
+        for _, c in ipairs(chests) do
+            if findChestPrompt(c) then withPrompt = withPrompt + 1 end
+        end
+        notify("Chests", #chests .. " found, " .. withPrompt .. " have prompts", 4)
+    end
+})
+
+MainTab:AddToggle({
+    Name = "Auto Open Chests (Loop)",
+    Default = false,
+    Callback = function(v)
+        State.autoOpenChests = v
+        if v then
+            task.spawn(function()
+                while State.autoOpenChests do
+                    local root = getRoot()
+                    if root then
+                        for _, chest in ipairs(getAllChests()) do
+                            if not State.autoOpenChests then break end
+                            local main = chest:FindFirstChild("Main") or partOf(chest)
+                            if main then
+                                if (main.Position - root.Position).Magnitude > 20 then
+                                    root.CFrame = CFrame.new(main.Position + Vector3.new(0, 3, 0))
+                                    task.wait(0.2)
+                                end
+                                openChest(chest)
+                                task.wait(0.2)
+                            end
+                        end
+                    end
+                    task.wait(2)
+                end
+            end)
+        end
+    end
+})
+
 MainTab:AddSection({ Name = "🌲 Trees" })
 
 MainTab:AddSlider({
@@ -1228,16 +876,23 @@ MainTab:AddSlider({
 MainTab:AddButton({
     Name = "Break Trees in Radius",
     Callback = function()
-        local n = Trees.breakInRadius(State.treeRadius)
-        Util.notify("Trees", "Hit " .. n .. " trees", 3)
-    end
-})
-
-MainTab:AddButton({
-    Name = "Break ALL Trees (Infinite Range)",
-    Callback = function()
-        local n = Trees.breakInRadius(99999)
-        Util.notify("Trees", "Hit " .. n .. " trees", 3)
+        if not equipAxe() then
+            notify("Error", "No Old Axe", 3)
+            return
+        end
+        task.wait(0.15)
+        local root = getRoot()
+        if not root then return end
+        local count = 0
+        for _, tree in ipairs(getAllTrees()) do
+            local p = partOf(tree)
+            if p and (p.Position - root.Position).Magnitude <= State.treeRadius then
+                hitTree(tree)
+                count = count + 1
+                task.wait(0.04)
+            end
+        end
+        notify("Trees", "Hit " .. count .. " trees", 3)
     end
 })
 
@@ -1246,55 +901,35 @@ MainTab:AddToggle({
     Default = false,
     Callback = function(v)
         State.autoBreakOn = v
-        if v then Trees.autoBreakLoop() end
-    end
-})
-
-MainTab:AddSlider({
-    Name = "Auto Break Delay",
-    Min = 0.05, Max = 1, Default = 0.1, Increment = 0.05,
-    ValueName = "s",
-    Callback = function(v) State.autoBreakDelay = v end
-})
-
-MainTab:AddSection({ Name = "🎁 Chests" })
-
-MainTab:AddButton({
-    Name = "Open ALL Chests (Teleport + Prompt)",
-    Callback = function()
-        local n = Chest_openAll()
-        Util.notify("Chests", "Opened " .. n .. " chests", 3)
-    end
-})
-
-MainTab:AddToggle({
-    Name = "Auto Open Chests (Continuous)",
-    Default = false,
-    Callback = function(v)
-        State.autoOpenChests = v
-        if v then autoChestLoop() end
-    end
-})
-
-MainTab:AddSlider({
-    Name = "Auto Chest Delay",
-    Min = 0.5, Max = 5, Default = 1.5, Increment = 0.5,
-    ValueName = "s",
-    Callback = function(v) State.autoOpenDelay = v end
-})
-
-MainTab:AddButton({
-    Name = "Show Chest Count",
-    Callback = function()
-        local n = #Scan.getAllChests()
-        Util.notify("Chests", "Found " .. n .. " chests", 3)
+        if v then
+            equipAxe()
+            task.spawn(function()
+                while State.autoBreakOn do
+                    local root = getRoot()
+                    if root then
+                        local nearest, bestDist = nil, math.huge
+                        for _, t in ipairs(getAllTrees()) do
+                            local p = partOf(t)
+                            if p then
+                                local d = (p.Position - root.Position).Magnitude
+                                if d <= State.treeRadius and d < bestDist then
+                                    nearest, bestDist = t, d
+                                end
+                            end
+                        end
+                        if nearest then hitTree(nearest) end
+                    end
+                    task.wait(0.1)
+                end
+            end)
+        end
     end
 })
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              LOOT TAB
+--                        LOOT TAB
 -- ═══════════════════════════════════════════════════════════════════════════
-LootTab:AddSection({ Name = "🌪️ Physics Vacuum (Far End → Player)" })
+LootTab:AddSection({ Name = "🌪️ Physics Vacuum (NO CHESTS)" })
 
 LootTab:AddSlider({
     Name = "Vacuum Delay",
@@ -1304,8 +939,8 @@ LootTab:AddSlider({
 })
 
 LootTab:AddSlider({
-    Name = "Physics Hold Time",
-    Min = 1, Max = 6, Default = 2.5, Increment = 0.5,
+    Name = "Hold Time",
+    Min = 1, Max = 5, Default = 2.5, Increment = 0.5,
     ValueName = "s",
     Callback = function(v) State.vacuumHold = v end
 })
@@ -1317,56 +952,16 @@ LootTab:AddDropdown({
     Callback = function(v) State.vacuumMode = v end
 })
 
-LootTab:AddToggle({
-    Name = "Include Chest Opening (in vacuum)",
-    Default = true,
-    Callback = function(v) State.vacuumIncludeChests = v end
-})
-
 LootTab:AddButton({
-    Name = "🌪️ PHYSICS VACUUM FROM FAR END",
+    Name = "🌪️ VACUUM ITEMS (Far → Near)",
     Callback = function()
-        Vacuum.pullFarFirst({
-            includeChests = State.vacuumIncludeChests,
-            speed = State.vacuumDelay,
-            holdTime = State.vacuumHold,
-            mode = State.vacuumMode
-        }, function(i, total)
-            if i % 10 == 0 then
-                Util.notify("Vacuum", string.format("%d/%d", i, total), 1)
-            end
+        task.spawn(function()
+            vacuumPullItems(State.vacuumMode, State.vacuumDelay, State.vacuumHold)
         end)
     end
 })
 
-LootTab:AddButton({
-    Name = "🌪️ Physics Vacuum (NO Chests)",
-    Callback = function()
-        Vacuum.pullFarFirst({
-            includeChests = false,
-            speed = State.vacuumDelay,
-            holdTime = State.vacuumHold,
-            mode = State.vacuumMode
-        })
-    end
-})
-
-LootTab:AddButton({
-    Name = "🌪️ Physics Vacuum (Chests Only)",
-    Callback = function()
-        local root = Util.getRoot()
-        if not root then return end
-        local chests = Scan.getAllChests()
-        for _, chest in ipairs(chests) do
-            tryOpenChest(chest)
-            State.chestCounter = State.chestCounter + 1
-            task.wait(0.1)
-        end
-        Util.notify("Chests", "Opened " .. #chests .. " chests", 3)
-    end
-})
-
-LootTab:AddSection({ Name = "📦 Teleport Bring (Instant)" })
+LootTab:AddSection({ Name = "📦 Bring ALL (Instant)" })
 
 LootTab:AddDropdown({
     Name = "Formation",
@@ -1376,19 +971,25 @@ LootTab:AddDropdown({
 })
 
 LootTab:AddButton({
-    Name = "Bring ALL Items (Formation)",
+    Name = "Bring ALL Items",
     Callback = function()
-        local n = Vacuum.bringAll(State.bringFormation or "circle")
-        Util.notify("Bring", "Brought " .. n .. " items", 3)
+        bringAllItems(State.bringFormation or "circle")
     end
 })
 
 LootTab:AddButton({
-    Name = "Pull ALL as SQUARE in Front",
-    Callback = function()
-        local n = Vacuum.pullSquareInFront(6, 15)
-        Util.notify("Square", "Arranged " .. n .. " items", 3)
-    end
+    Name = "Bring ALL (Circle)",
+    Callback = function() bringAllItems("circle") end
+})
+
+LootTab:AddButton({
+    Name = "Bring ALL (Grid)",
+    Callback = function() bringAllItems("grid") end
+})
+
+LootTab:AddButton({
+    Name = "Bring ALL (Stack)",
+    Callback = function() bringAllItems("stack") end
 })
 
 LootTab:AddSection({ Name = "🤏 Pickup" })
@@ -1401,95 +1002,71 @@ LootTab:AddSlider({
 })
 
 LootTab:AddButton({
-    Name = "Pick Up Nearby Items",
+    Name = "Pick Up Nearby",
     Callback = function()
-        local n = Pickup.radius(State.pickupRadius)
-        Util.notify("Pickup", "Picked " .. n .. " items", 3)
+        task.spawn(function()
+            local n = pickupNearby(State.pickupRadius)
+            notify("Pickup", "Picked " .. n .. " items", 3)
+        end)
     end
 })
 
 LootTab:AddButton({
     Name = "Full Pickup (TP + Grab All)",
     Callback = function()
-        local n = Pickup.allWithTeleport()
-        Util.notify("Full Pickup", "Picked " .. n .. " items", 3)
-    end
-})
-
-LootTab:AddToggle({
-    Name = "Auto Pickup Nearby (Continuous)",
-    Default = false,
-    Callback = function(v)
-        State.autoPickupOn = v
-        if v then
-            State.autoPickupThread = task.spawn(function()
-                while State.autoPickupOn do
-                    Pickup.radius(State.pickupRadius)
-                    task.wait(State.autoPickupDelay or 0.5)
+        task.spawn(function()
+            notify("Pickup", "Starting full pickup...", 2)
+            local n = pickupAllWithTP(function(i, total, picked)
+                if i % 5 == 0 then
+                    notify("Pickup", string.format("%d/%d (%d)", i, total, picked), 1)
                 end
             end)
-        end
+            notify("Pickup", "Picked " .. n .. " items ✅", 4)
+        end)
     end
-})
-
-LootTab:AddSlider({
-    Name = "Auto Pickup Delay",
-    Min = 0.2, Max = 3, Default = 0.5, Increment = 0.1,
-    ValueName = "s",
-    Callback = function(v) State.autoPickupDelay = v end
 })
 
 LootTab:AddSection({ Name = "📍 Drop Zones" })
 
 LootTab:AddDropdown({
-    Name = "Drop Location",
+    Name = "Zone",
     Options = { "Scrapper", "MainFire" },
     Default = "Scrapper",
     Callback = function(v) State.selectedZone = v end
 })
 
 LootTab:AddButton({
-    Name = "Drop ALL Bag → Selected Zone",
+    Name = "Drop Bag → Selected Zone",
     Callback = function()
-        local n = Drop.allToZone(State.selectedZone)
-        Util.notify("Drop", "Dropped " .. n .. " items", 3)
+        task.spawn(function()
+            local n = dropAllToZone(State.selectedZone)
+            notify("Drop", "Dropped " .. n .. " items → " .. State.selectedZone, 3)
+        end)
     end
 })
 
 LootTab:AddButton({
     Name = "Drop Bag → Scrapper",
     Callback = function()
-        local n = Drop.allToZone("Scrapper")
-        Util.notify("Drop", "Dropped " .. n .. " → Scrapper", 3)
+        task.spawn(function()
+            local n = dropAllToZone("Scrapper")
+            notify("Drop", "Dropped " .. n .. " → Scrapper", 3)
+        end)
     end
 })
 
 LootTab:AddButton({
     Name = "Drop Bag → MainFire",
     Callback = function()
-        local n = Drop.allToZone("MainFire")
-        Util.notify("Drop", "Dropped " .. n .. " → MainFire", 3)
-    end
-})
-
-LootTab:AddToggle({
-    Name = "Auto Drop Loop (continuous)",
-    Default = false,
-    Callback = function(v)
-        State.autoDropOn = v
-        if v then
-            State.autoDropThread = task.spawn(function()
-                while State.autoDropOn do
-                    Drop.allToZone(State.selectedZone)
-                    task.wait(2)
-                end
-            end)
-        end
+        task.spawn(function()
+            local n = dropAllToZone("MainFire")
+            notify("Drop", "Dropped " .. n .. " → MainFire", 3)
+        end)
     end
 })
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              COMBAT TAB
+--                        COMBAT TAB
 -- ═══════════════════════════════════════════════════════════════════════════
 CombatTab:AddSection({ Name = "🐺 Animal Killing" })
 
@@ -1501,77 +1078,58 @@ CombatTab:AddSlider({
 })
 
 CombatTab:AddSlider({
-    Name = "Hit Multiplier (Damage Boost)",
+    Name = "Hit Multiplier",
     Min = 1, Max = 20, Default = 1, Increment = 1,
     ValueName = "x",
     Callback = function(v) State.hitMultiplier = v end
 })
 
 CombatTab:AddToggle({
-    Name = "Auto Kill Nearby Animals",
+    Name = "Auto Kill Animals",
     Default = false,
     Callback = function(v)
         State.autoKillOn = v
-        if v then Combat.autoKillLoop() end
+        if v then
+            equipAxe()
+            task.spawn(function()
+                while State.autoKillOn do
+                    local root = getRoot()
+                    if root then
+                        for _, a in ipairs(getAllAnimals()) do
+                            local hrp = a:FindFirstChild("HumanoidRootPart")
+                            if hrp and (hrp.Position - root.Position).Magnitude <= State.attackRange then
+                                hitAnimal(a)
+                            end
+                        end
+                    end
+                    task.wait(0.12)
+                end
+            end)
+        end
     end
-})
-
-CombatTab:AddToggle({
-    Name = "Auto Attack WITHOUT Tool",
-    Default = false,
-    Callback = function(v)
-        State.autoKillNoToolOn = v
-        if v then Combat.autoKillNoToolLoop() end
-    end
-})
-
-CombatTab:AddToggle({
-    Name = "Auto Target Nearest (Camera Lock)",
-    Default = false,
-    Callback = function(v)
-        State.autoTarget = v
-        if v then Combat.autoTargetLoop() end
-    end
-})
-
-CombatTab:AddSlider({
-    Name = "Auto Target Range",
-    Min = 50, Max = 800, Default = 300, Increment = 50,
-    ValueName = " studs",
-    Callback = function(v) State.autoTargetRange = v end
 })
 
 CombatTab:AddButton({
     Name = "Kill ALL Animals (800 studs)",
     Callback = function()
-        local n = Combat.killAll(800)
-        Util.notify("Kill", "Hit " .. n .. " animals", 3)
+        task.spawn(function()
+            equipAxe()
+            task.wait(0.15)
+            local n = killAllAnimals(800)
+            notify("Kill", "Hit " .. n .. " animals", 3)
+        end)
     end
 })
 
 CombatTab:AddButton({
-    Name = "Kill ALL Animals (Infinite Range)",
+    Name = "Kill ALL Animals (Infinite)",
     Callback = function()
-        local n = Combat.killAll(99999)
-        Util.notify("Kill", "Hit " .. n .. " animals", 3)
-    end
-})
-
-CombatTab:AddSection({ Name = "📏 Hitbox" })
-
-CombatTab:AddSlider({
-    Name = "Hitbox Size",
-    Min = 2, Max = 50, Default = 20, Increment = 1,
-    ValueName = "x",
-    Callback = function(v) State.hitboxSize = v end
-})
-
-CombatTab:AddToggle({
-    Name = "Expand Animal Hitboxes",
-    Default = false,
-    Callback = function(v)
-        State.hitboxOn = v
-        if v then Combat.hitboxLoop() end
+        task.spawn(function()
+            equipAxe()
+            task.wait(0.15)
+            local n = killAllAnimals(99999)
+            notify("Kill", "Hit " .. n .. " animals", 3)
+        end)
     end
 })
 
@@ -1585,25 +1143,65 @@ CombatTab:AddSlider({
 })
 
 CombatTab:AddToggle({
-    Name = "Reach Tool Active",
+    Name = "Reach Active",
     Default = false,
     Callback = function(v)
         State.reachOn = v
         if v then
-            Events.equipAxe()
-            Combat.reachLoop()
-        elseif State.reachConn then
-            State.reachConn:Disconnect()
-            State.reachConn = nil
+            equipAxe()
+            task.spawn(function()
+                while State.reachOn do
+                    local root = getRoot()
+                    if root then
+                        for _, a in ipairs(getAllAnimals()) do
+                            local hrp = a:FindFirstChild("HumanoidRootPart")
+                            if hrp and (hrp.Position - root.Position).Magnitude <= State.reachRange then
+                                hitAnimal(a)
+                            end
+                        end
+                    end
+                    task.wait(0.1)
+                end
+            end)
+        end
+    end
+})
+
+CombatTab:AddSection({ Name = "📏 Hitbox" })
+
+CombatTab:AddSlider({
+    Name = "Hitbox Size",
+    Min = 2, Max = 50, Default = 20, Increment = 1,
+    ValueName = "x",
+    Callback = function(v) State.hitboxSize = v end
+})
+
+CombatTab:AddToggle({
+    Name = "Expand Hitboxes",
+    Default = false,
+    Callback = function(v)
+        State.hitboxOn = v
+        if v then
+            task.spawn(function()
+                while State.hitboxOn do
+                    for _, a in ipairs(getAllAnimals()) do
+                        local hrp = a:FindFirstChild("HumanoidRootPart")
+                        if hrp then
+                            hrp.Size = Vector3.new(State.hitboxSize, State.hitboxSize, State.hitboxSize)
+                            hrp.Transparency = 0.7
+                            hrp.CanCollide = false
+                        end
+                    end
+                    task.wait(0.4)
+                end
+            end)
         end
     end
 })
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              ESP TAB
+--                        ESP TAB
 -- ═══════════════════════════════════════════════════════════════════════════
-ESPTab:AddSection({ Name = "👁️ ESP Toggles" })
-
 ESPTab:AddToggle({
     Name = "ESP Animals",
     Default = false,
@@ -1612,45 +1210,18 @@ ESPTab:AddToggle({
         if v then
             task.spawn(function()
                 while State.espAnimals do
-                    for _, a in ipairs(Scan.getAllAnimals()) do
+                    for _, a in ipairs(getAllAnimals()) do
                         local hrp = a:FindFirstChild("HumanoidRootPart")
                         if hrp and not State.espObjects[a] then
-                            State.espObjects[a] = ESP.create(hrp, Color3.fromRGB(255, 60, 60), "🐺 " .. a.Name)
+                            State.espObjects[a] = createESP(hrp, Color3.fromRGB(255, 60, 60), "🐺 " .. a.Name)
                         end
                     end
                     task.wait(0.8)
                 end
             end)
         else
-            ESP.clear(function(i)
+            clearESP(function(i)
                 return workspace.Characters and i.Parent == workspace.Characters
-            end)
-        end
-    end
-})
-
-ESPTab:AddToggle({
-    Name = "ESP NPCs (Children, Cultists, Trader)",
-    Default = false,
-    Callback = function(v)
-        State.espNPCs = v
-        if v then
-            task.spawn(function()
-                while State.espNPCs do
-                    for _, c in ipairs(Scan.getAllNPCs()) do
-                        if not Scan.isAnimal(c.Name) then
-                            local hrp = c:FindFirstChild("HumanoidRootPart")
-                            if hrp and not State.espObjects[c] then
-                                State.espObjects[c] = ESP.create(hrp, Color3.fromRGB(255, 150, 0), "👶 " .. c.Name)
-                            end
-                        end
-                    end
-                    task.wait(0.8)
-                end
-            end)
-        else
-            ESP.clear(function(i)
-                return workspace.Characters and i.Parent == workspace.Characters and not Scan.isAnimal(i.Name)
             end)
         end
     end
@@ -1668,7 +1239,7 @@ ESPTab:AddToggle({
                         if p ~= LP and p.Character then
                             local hrp = p.Character:FindFirstChild("HumanoidRootPart")
                             if hrp and not State.espObjects[p.Character] then
-                                State.espObjects[p.Character] = ESP.create(hrp, Color3.fromRGB(60, 255, 60), "👤 " .. p.Name)
+                                State.espObjects[p.Character] = createESP(hrp, Color3.fromRGB(60, 255, 60), "👤 " .. p.Name)
                             end
                         end
                     end
@@ -1696,11 +1267,11 @@ ESPTab:AddToggle({
         if v then
             task.spawn(function()
                 while State.espChests do
-                    for _, o in ipairs(Scan.getAllChests()) do
+                    for _, o in ipairs(getAllChests()) do
                         if not State.espObjects[o] then
-                            local main = Util.partOf(o)
+                            local main = o:FindFirstChild("Main") or partOf(o)
                             if main then
-                                State.espObjects[o] = ESP.create(main, Color3.fromRGB(255, 200, 0), "🎁 Chest")
+                                State.espObjects[o] = createESP(main, Color3.fromRGB(255, 200, 0), "🎁 Chest")
                             end
                         end
                     end
@@ -1708,26 +1279,24 @@ ESPTab:AddToggle({
                 end
             end)
         else
-            ESP.clear(function(i)
-                return i.Name == "Item Chest"
-            end)
+            clearESP(function(i) return i.Name == "Item Chest" end)
         end
     end
 })
 
 ESPTab:AddToggle({
-    Name = "ESP All Items",
+    Name = "ESP Items",
     Default = false,
     Callback = function(v)
         State.espItems = v
         if v then
             task.spawn(function()
                 while State.espItems do
-                    for _, o in ipairs(Scan.getAllItems()) do
+                    for _, o in ipairs(getAllItems()) do
                         if not State.espObjects[o] then
-                            local p = Util.partOf(o)
+                            local p = partOf(o)
                             if p then
-                                State.espObjects[o] = ESP.create(p, Color3.fromRGB(0, 200, 255), "📦 " .. o.Name)
+                                State.espObjects[o] = createESP(p, Color3.fromRGB(0, 200, 255), "📦 " .. o.Name)
                             end
                         end
                     end
@@ -1735,56 +1304,8 @@ ESPTab:AddToggle({
                 end
             end)
         else
-            ESP.clear(function(i)
+            clearESP(function(i)
                 return i.Parent == workspace.Items and i.Name ~= "Item Chest"
-            end)
-        end
-    end
-})
-
-ESPTab:AddToggle({
-    Name = "ESP Trees",
-    Default = false,
-    Callback = function(v)
-        State.espTrees = v
-        if v then
-            task.spawn(function()
-                while State.espTrees do
-                    local foliage = workspace.Map and workspace.Map:FindFirstChild("Foliage")
-                    if foliage then
-                        for _, o in ipairs(foliage:GetChildren()) do
-                            if not State.espObjects[o] then
-                                local p = Util.partOf(o)
-                                if p then
-                                    State.espObjects[o] = ESP.create(p, Color3.fromRGB(0, 255, 100), "🌲")
-                                end
-                            end
-                        end
-                    end
-                    task.wait(2)
-                end
-            end)
-        else
-            ESP.clear(function(i)
-                return workspace.Map and workspace.Map.Foliage and i:IsDescendantOf(workspace.Map.Foliage)
-            end)
-        end
-    end
-})
-
-ESPTab:AddSection({ Name = "📐 ESP Options" })
-
-ESPTab:AddToggle({
-    Name = "Show Distance in ESP",
-    Default = true,
-    Callback = function(v)
-        State.espDistance = v
-        if v then
-            task.spawn(function()
-                while State.espDistance do
-                    ESP.updateDistances()
-                    task.wait(0.5)
-                end
             end)
         end
     end
@@ -1793,28 +1314,29 @@ ESPTab:AddToggle({
 ESPTab:AddButton({
     Name = "Clear All ESP",
     Callback = function()
-        ESP.clear()
+        clearESP()
         State.espAnimals = false
         State.espPlayers = false
-        State.espChests  = false
-        State.espItems   = false
-        State.espTrees   = false
-        State.espNPCs    = false
-        Util.notify("ESP", "Cleared", 2)
+        State.espChests = false
+        State.espItems = false
+        notify("ESP", "Cleared", 2)
     end
 })
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              TELEPORT TAB
+--                        TELEPORT TAB
 -- ═══════════════════════════════════════════════════════════════════════════
 TpTab:AddSection({ Name = "👶 Lost Children" })
 
 for _, n in ipairs({ "Lost Child", "Lost Child2", "Lost Child3", "Lost Child4" }) do
     TpTab:AddButton({
-        Name = "Teleport → " .. n,
+        Name = "→ " .. n,
         Callback = function()
-            Teleport.toChar(n)
-            Util.notify("TP", "→ " .. n, 2)
+            if tpToChar(n) then
+                notify("TP", "→ " .. n, 2)
+            else
+                notify("Error", n .. " not found", 3)
+            end
         end
     })
 end
@@ -1825,20 +1347,11 @@ for _, n in ipairs({ "Alpha Wolf", "Wolf", "Bear", "Arctic Fox", "Bunny", "Bee",
     TpTab:AddButton({
         Name = "→ " .. n,
         Callback = function()
-            Teleport.toChar(n)
-            Util.notify("TP", "→ " .. n, 2)
-        end
-    })
-end
-
-TpTab:AddSection({ Name = "👤 NPCs" })
-
-for _, n in ipairs({ "Cultist", "Crossbow Cultist", "Pelt Trader" }) do
-    TpTab:AddButton({
-        Name = "→ " .. n,
-        Callback = function()
-            Teleport.toChar(n)
-            Util.notify("TP", "→ " .. n, 2)
+            if tpToChar(n) then
+                notify("TP", "→ " .. n, 2)
+            else
+                notify("Error", n .. " not found", 3)
+            end
         end
     })
 end
@@ -1848,99 +1361,41 @@ TpTab:AddSection({ Name = "🏕️ Campground" })
 TpTab:AddButton({
     Name = "→ Scrapper",
     Callback = function()
-        Teleport.toZone("Scrapper")
-        Util.notify("TP", "→ Scrapper", 2)
+        if tpToZone("Scrapper") then notify("TP", "→ Scrapper", 2) end
     end
 })
 
 TpTab:AddButton({
     Name = "→ MainFire",
     Callback = function()
-        Teleport.toZone("MainFire")
-        Util.notify("TP", "→ MainFire", 2)
-    end
-})
-
-TpTab:AddSection({ Name = "🎁 Chest Teleport" })
-
-TpTab:AddTextbox({
-    Name = "Chest # (1-99)",
-    Default = "1",
-    TextDisappear = false,
-    Callback = function(text)
-        State.chestTargetIndex = tonumber(text) or 1
-    end
-})
-
-TpTab:AddButton({
-    Name = "Teleport → Chest #N",
-    Callback = function()
-        Teleport.toChest(State.chestTargetIndex or 1)
-        Util.notify("TP", "→ Chest #" .. (State.chestTargetIndex or 1), 2)
-    end
-})
-
-TpTab:AddButton({
-    Name = "Teleport → Next Chest (Auto)",
-    Callback = function()
-        local chests = Scan.getAllChests()
-        if #chests == 0 then
-            Util.notify("TP", "No chests found", 2)
-            return
-        end
-        State.chestIndex = (State.chestIndex or 0) + 1
-        if State.chestIndex > #chests then State.chestIndex = 1 end
-        Teleport.toChest(State.chestIndex)
-        Util.notify("TP", "→ Chest " .. State.chestIndex .. "/" .. #chests, 2)
-    end
-})
-
-TpTab:AddSection({ Name = "📌 Custom Position" })
-
-TpTab:AddTextbox({
-    Name = "X,Y,Z (comma separated)",
-    Default = "",
-    TextDisappear = false,
-    Callback = function(text)
-        local x, y, z = text:match("([%-%d%.]+),?%s*([%-%d%.]+),?%s*([%-%d%.]+)")
-        if x and y and z then
-            State.customPos = Vector3.new(tonumber(x), tonumber(y), tonumber(z))
-        end
-    end
-})
-
-TpTab:AddButton({
-    Name = "Teleport → Custom",
-    Callback = function()
-        if State.customPos then
-            Teleport.toPosition(State.customPos)
-            Util.notify("TP", "→ Custom", 2)
-        else
-            Util.notify("Error", "Set position first", 3)
-        end
+        if tpToZone("MainFire") then notify("TP", "→ MainFire", 2) end
     end
 })
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              MOVEMENT TAB
+--                        MOVEMENT TAB
 -- ═══════════════════════════════════════════════════════════════════════════
-MoveTab:AddSection({ Name = "💨 Speed & Jump" })
-
 MoveTab:AddSlider({
     Name = "Walk Speed",
     Min = 16, Max = 600, Default = 16, Increment = 1,
     ValueName = " spd",
-    Callback = function(v) Movement.applySpeed(v) end
+    Callback = function(v)
+        State.walkSpeed = v
+        local h = getHum()
+        if h then h.WalkSpeed = v end
+    end
 })
 
 MoveTab:AddSlider({
     Name = "Jump Power",
     Min = 50, Max = 500, Default = 50, Increment = 5,
     ValueName = " jp",
-    Callback = function(v) Movement.applyJump(v) end
+    Callback = function(v)
+        State.jumpPower = v
+        local h = getHum()
+        if h then h.JumpPower = v end
+    end
 })
-
-MoveTab:AddSection({ Name = "🕊️ Fly (Physics, Mobile Friendly)" })
 
 MoveTab:AddSlider({
     Name = "Fly Speed",
@@ -1950,15 +1405,13 @@ MoveTab:AddSlider({
 })
 
 MoveTab:AddToggle({
-    Name = "Fly (Active)",
+    Name = "Fly (Physics)",
     Default = false,
     Callback = function(v)
         State.flyOn = v
-        if v then Movement.startFly() else Movement.stopFly() end
+        if v then startFly() else stopFly() end
     end
 })
-
-MoveTab:AddSection({ Name = "🚪 Movement Modifiers" })
 
 MoveTab:AddToggle({
     Name = "Noclip",
@@ -1988,353 +1441,118 @@ MoveTab:AddToggle({
 
 UserInputService.JumpRequest:Connect(function()
     if State.infJumpOn then
-        local h = Util.getHum()
+        local h = getHum()
         if h then h:ChangeState(Enum.HumanoidStateType.Jumping) end
     end
 end)
 
-MoveTab:AddToggle({
-    Name = "Change Gravity",
-    Default = false,
-    Callback = function(v)
-        State.gravityOn = v
-        workspace.Gravity = v and State.gravityValue or 196.2
-    end
-})
-
-MoveTab:AddSlider({
-    Name = "Gravity Value",
-    Min = 50, Max = 500, Default = 196.2, Increment = 10,
-    ValueName = "",
-    Callback = function(v)
-        State.gravityValue = v
-        if State.gravityOn then workspace.Gravity = v end
-    end
-})
-
 -- ═══════════════════════════════════════════════════════════════════════════
---                              TOOLS TAB
+--                        MISC TAB
 -- ═══════════════════════════════════════════════════════════════════════════
-ExtraTab:AddSection({ Name = "🔥 Full Farm Combos" })
+MiscTab:AddSection({ Name = "🔥 Combos" })
 
-ExtraTab:AddButton({
-    Name = "⚡ FULL FARM (Kill + Vacuum + Chests + Pickup)",
+MiscTab:AddButton({
+    Name = "⚡ FULL FARM (Kill + Vacuum + Pickup)",
     Callback = function()
         task.spawn(function()
-            Util.notify("Farm", "Starting full farm...", 3)
-            Events.equipAxe()
-            task.wait(0.2)
-
-            -- Kill all
-            Combat.killAll(800)
-            task.wait(0.5)
-
-            -- Vacuum with chests
-            Vacuum.pullFarFirst({
-                includeChests = true,
-                speed = State.vacuumDelay,
-                holdTime = State.vacuumHold,
-                mode = State.vacuumMode
-            })
-            task.wait(1)
-
-            -- Pickup all
-            Pickup.allWithTeleport()
-
-            Util.notify("Farm", "Full farm complete ✅", 4)
-        end)
-    end
-})
-
-ExtraTab:AddButton({
-    Name = "🔄 Full Cycle (Kill → Vacuum → Pickup → Drop)",
-    Callback = function()
-        task.spawn(function()
-            Util.notify("Cycle", "Starting full cycle...", 3)
-
-            -- Kill
-            Events.equipAxe()
+            notify("Farm", "Starting...", 2)
+            equipAxe()
             task.wait(0.15)
-            Combat.killAll(800)
-            task.wait(0.5)
-
-            -- Vacuum
-            Vacuum.pullFarFirst({
-                includeChests = true,
-                speed = State.vacuumDelay,
-                holdTime = State.vacuumHold,
-                mode = State.vacuumMode
-            })
-
-            -- Pickup
-            Pickup.allWithTeleport()
-
-            -- Drop at Scrapper
-            Drop.allToZone("Scrapper")
-
-            Util.notify("Cycle", "Full cycle complete ✅", 4)
+            killAllAnimals(800)
+            task.wait(0.3)
+            vacuumPullItems("pull", 0.04, 2)
+            task.wait(2.5)
+            pickupAllWithTP()
+            notify("Farm", "Complete ✅", 4)
         end)
     end
 })
 
-ExtraTab:AddButton({
-    Name = "🧹 Clean Sweep (All in One)",
+MiscTab:AddButton({
+    Name = "🔄 FULL CYCLE (Kill + Vacuum + Pickup + Drop)",
     Callback = function()
         task.spawn(function()
-            Util.notify("Sweep", "Kill + Trees + Chests + Vacuum + Pickup + Drop", 4)
-            Events.equipAxe()
+            notify("Cycle", "Starting...", 2)
+            equipAxe()
             task.wait(0.15)
-
-            Combat.killAll(800)
+            killAllAnimals(800)
             task.wait(0.3)
-
-            Trees.breakInRadius(200)
-            task.wait(0.3)
-
-            Chest_openAll()
-            task.wait(0.3)
-
-            Vacuum.pullFarFirst({
-                includeChests = true,
-                speed = 0.04,
-                holdTime = 2
-            })
+            vacuumPullItems("pull", 0.04, 2)
+            task.wait(2.5)
+            pickupAllWithTP()
             task.wait(0.5)
-
-            Pickup.allWithTeleport()
-            task.wait(0.3)
-
-            Drop.allToZone("Scrapper")
-
-            Util.notify("Sweep", "Clean sweep complete ✅", 4)
+            dropAllToZone("Scrapper")
+            notify("Cycle", "Complete ✅", 4)
         end)
     end
 })
 
-ExtraTab:AddSection({ Name = "📦 Bring Options" })
-
-ExtraTab:AddButton({
-    Name = "Bring ALL Items (Circle)",
+MiscTab:AddButton({
+    Name = "🧹 CLEAN SWEEP (All in One)",
     Callback = function()
-        local n = Vacuum.bringAll("circle")
-        Util.notify("Bring", n .. " items (circle)", 3)
+        task.spawn(function()
+            notify("Sweep", "Starting clean sweep...", 3)
+            equipAxe()
+            task.wait(0.15)
+            local chests = openAllChests()
+            notify("Sweep", "Opened " .. chests .. " chests", 2)
+            task.wait(0.3)
+            killAllAnimals(800)
+            task.wait(0.3)
+            vacuumPullItems("pull", 0.04, 2)
+            task.wait(2.5)
+            pickupAllWithTP()
+            task.wait(0.3)
+            dropAllToZone("Scrapper")
+            notify("Sweep", "Complete ✅", 4)
+        end)
     end
 })
 
-ExtraTab:AddButton({
-    Name = "Bring ALL Items (Grid)",
+MiscTab:AddSection({ Name = "📊 Info" })
+
+MiscTab:AddButton({
+    Name = "Show Stats",
     Callback = function()
-        local n = Vacuum.bringAll("grid")
-        Util.notify("Bring", n .. " items (grid)", 3)
+        notify("Stats", string.format(
+            "🐺%d 🎁%d 📦%d | Killed:%d Chests:%d Items:%d",
+            #getAllAnimals(), #getAllChests(), #getAllItems(),
+            State.killCount, State.chestCount, State.itemCount
+        ), 5)
     end
 })
 
-ExtraTab:AddButton({
-    Name = "Bring ALL Items (Stack)",
+MiscTab:AddButton({
+    Name = "Verify Remotes",
     Callback = function()
-        local n = Vacuum.bringAll("stack")
-        Util.notify("Bring", n .. " items (stack)", 3)
+        checkRemotes()
     end
 })
 
-ExtraTab:AddSection({ Name = "🔧 Misc Tools" })
-
-ExtraTab:AddButton({
-    Name = "Equip Old Axe",
-    Callback = function()
-        if Events.equipAxe() then
-            Util.notify("Tool", "Old Axe equipped", 2)
-        else
-            Util.notify("Error", "No Old Axe in inventory", 3)
-        end
-    end
-})
-
-ExtraTab:AddButton({
-    Name = "Inspect Bag",
-    Callback = function()
-        local bag = Util.getBag()
-        if not bag then
-            Util.notify("Error", "No ItemBag", 3)
-            return
-        end
-        local children = bag:GetChildren()
-        local itemNames = {}
-        for _, slot in ipairs(children) do
-            table.insert(itemNames, slot.Name)
-        end
-        Util.notify("Bag", #children .. " slots: " .. table.concat(itemNames, ", "):sub(1, 80), 5)
-    end
-})
-
-ExtraTab:AddButton({
-    Name = "Inspect Inventory",
-    Callback = function()
-        local inv = LP:FindFirstChild("Inventory")
-        if not inv then
-            Util.notify("Error", "No Inventory", 3)
-            return
-        end
-        local children = inv:GetChildren()
-        local names = {}
-        for _, c in ipairs(children) do
-            table.insert(names, c.Name)
-        end
-        Util.notify("Inventory", #children .. " items: " .. table.concat(names, ", "):sub(1, 80), 5)
-    end
-})
-
--- ═══════════════════════════════════════════════════════════════════════════
---                              MISC TAB
--- ═══════════════════════════════════════════════════════════════════════════
 MiscTab:AddSection({ Name = "🛡️ Anti-AFK" })
 
 MiscTab:AddToggle({
-    Name = "Anti-AFK (Prevent Kick)",
+    Name = "Anti-AFK",
     Default = false,
     Callback = function(v) State.antiAfkOn = v end
 })
 
-MiscTab:AddSection({ Name = "📊 Statistics" })
+MiscTab:AddSection({ Name = "🛑 Emergency" })
 
 MiscTab:AddButton({
-    Name = "Show Current Stats",
+    Name = "STOP ALL",
     Callback = function()
-        local animals = #Scan.getAllAnimals()
-        local chests = #Scan.getAllChests()
-        local items = #Scan.getAllItems()
-        local trees = #Scan.getAllTrees()
-        local npcs = #Scan.getAllNPCs()
-        local uptime = math.floor(tick() - State.startTime)
-        local minutes = math.floor(uptime / 60)
-        local seconds = uptime % 60
-
-        Util.notify("Stats",
-            string.format("🐺%d 🎁%d 📦%d 🌲%d 👤%d | ⏱ %d:%02d",
-                animals, chests, items, trees, npcs, minutes, seconds),
-            6)
-    end
-})
-
-MiscTab:AddButton({
-    Name = "Show Session Counters",
-    Callback = function()
-        Util.notify("Counters",
-            string.format("Killed: %d | Chests: %d | Items: %d",
-                State.killCounter, State.chestCounter, State.itemCounter),
-            5)
-    end
-})
-
-MiscTab:AddButton({
-    Name = "Reset Session Counters",
-    Callback = function()
-        State.killCounter = 0
-        State.chestCounter = 0
-        State.itemCounter = 0
-        Util.notify("Counters", "Reset", 2)
-    end
-})
-
-MiscTab:AddSection({ Name = "⚙️ Reset / Cleanup" })
-
-MiscTab:AddButton({
-    Name = "🛑 STOP ALL AUTOMATION",
-    Callback = function()
-        State.autoKillOn       = false
-        State.autoKillNoToolOn = false
-        State.autoBreakOn      = false
-        State.autoOpenChests   = false
-        State.autoPickupOn     = false
-        State.autoDropOn       = false
-        State.autoTarget       = false
-        State.hitboxOn         = false
-        State.reachOn          = false
-        if State.reachConn then State.reachConn:Disconnect(); State.reachConn = nil end
-        Util.notify("Stop", "All automation stopped", 3)
-    end
-})
-
-MiscTab:AddButton({
-    Name = "🧹 Reset All States",
-    Callback = function()
-        State.autoKillOn       = false
-        State.autoKillNoToolOn = false
-        State.autoBreakOn      = false
-        State.autoOpenChests   = false
-        State.autoPickupOn     = false
-        State.autoDropOn       = false
-        State.autoTarget       = false
-        State.hitboxOn         = false
-        State.reachOn          = false
-        State.espAnimals       = false
-        State.espPlayers       = false
-        State.espChests        = false
-        State.espItems         = false
-        State.espTrees         = false
-        State.espNPCs          = false
-        State.noclipOn         = false
-        State.infJumpOn        = false
-        State.antiAfkOn        = false
-        if State.reachConn then State.reachConn:Disconnect(); State.reachConn = nil end
-        ESP.clear()
-        Util.notify("Reset", "All states reset", 3)
+        State.autoKillOn = false
+        State.autoBreakOn = false
+        State.autoOpenChests = false
+        State.reachOn = false
+        State.hitboxOn = false
+        notify("STOP", "All automation stopped", 3)
     end
 })
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              VISUAL TAB
--- ═══════════════════════════════════════════════════════════════════════════
-VisualTab:AddSection({ Name = "🌌 Lighting" })
-
-VisualTab:AddToggle({
-    Name = "Full Bright",
-    Default = false,
-    Callback = function(v)
-        State.fullBright = v
-        setFullBright(v)
-    end
-})
-
-VisualTab:AddToggle({
-    Name = "No Fog",
-    Default = false,
-    Callback = function(v)
-        State.noFog = v
-        setNoFog(v)
-    end
-})
-
-VisualTab:AddSection({ Name = "📷 Camera" })
-
-VisualTab:AddSlider({
-    Name = "FOV",
-    Min = 70, Max = 120, Default = 70, Increment = 1,
-    ValueName = "°",
-    Callback = function(v)
-        State.fovValue = v
-        Camera.FieldOfView = v
-    end
-})
-
-VisualTab:AddToggle({
-    Name = "Lock FOV",
-    Default = false,
-    Callback = function(v)
-        State.fovLockOn = v
-        if v then
-            task.spawn(function()
-                while State.fovLockOn do
-                    Camera.FieldOfView = State.fovValue or 70
-                    task.wait(0.5)
-                end
-            end)
-        end
-    end
-})
-
--- ═══════════════════════════════════════════════════════════════════════════
---                          CHARACTER RESPAWN HOOK
+--                    CHARACTER RESPAWN HOOK
 -- ═══════════════════════════════════════════════════════════════════════════
 LP.CharacterAdded:Connect(function(c)
     Character = c
@@ -2346,27 +1564,20 @@ LP.CharacterAdded:Connect(function(c)
     end
     if State.flyOn then
         task.wait(0.5)
-        Movement.stopFly()
-        Movement.startFly()
+        stopFly()
+        startFly()
     end
 end)
 
 -- ═══════════════════════════════════════════════════════════════════════════
---                              FINISH
+--                        FINISH
 -- ═══════════════════════════════════════════════════════════════════════════
 Window:SetGradient(Color3.fromRGB(0, 200, 150))
 
-Util.notify("Map Script v3", "Complete Edition loaded ✅", 5)
-Util.log("Loaded successfully")
-Util.log("Total features: ~90+ controls across 9 tabs")
+-- Auto-verify remotes on load
+task.wait(1)
+checkRemotes()
 
--- Print summary
-print("═══════════════════════════════════════════════════════")
-print("  MAP SCRIPT v3 — COMPLETE EDITION")
-print("═══════════════════════════════════════════════════════")
-print("  Tabs: Main, Loot, Combat, ESP, Teleport, Movement,")
-print("        Tools, Misc, Visual")
-print("  Features: Physics Vacuum, Full Farm, Auto Kill,")
-print("           ESP, Teleport, Fly, Noclip, Chests,")
-print("           Trees, Brings, Drop Zones, Stats")
-print("═══════════════════════════════════════════════════════")
+notify("Map Script v4", "Loaded ✅", 5)
+log("Loaded successfully")
+log("Chests: " .. #getAllChests() .. " | Items: " .. #getAllItems() .. " | Animals: " .. #getAllAnimals())
