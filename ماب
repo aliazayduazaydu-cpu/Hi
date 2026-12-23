@@ -1,854 +1,2372 @@
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Crossbow Cultist"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Lost Child"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Crossbow Cultist"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Crossbow Cultist"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Crossbow Cultist"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Arctic Fox"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Lost Child4"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Lost Child3"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Lost Child2"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bee.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Crossbow Cultist"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Crossbow Cultist"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Kiwi.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Crossbow Cultist"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Cultist.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bear.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Crossbow Cultist"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Wolf.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.Bunny.NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Alpha Wolf"].NpcEvent
-
-----------------------------------------
-
-workspace.Characters.["Pelt Trader"].NpcEvent
-
-
-
-
-
+-- ═══════════════════════════════════════════════════════════════════════════
+--   MAP SCRIPT v3 — COMPLETE EDITION
+--   Full physics, combat, ESP, teleport, tools, and utility suite
+--   UI: R3X Library
+-- ═══════════════════════════════════════════════════════════════════════════
+
+-- ───────────────────────────── SERVICES ─────────────────────────────
+local Players           = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService        = game:GetService("RunService")
+local UserInputService  = game:GetService("UserInputService")
+local TweenService      = game:GetService("TweenService")
+local VirtualUser       = game:GetService("VirtualUser")
+local Lighting          = game:GetService("Lighting")
+local Stats             = game:GetService("Stats")
+
+local LP        = Players.LocalPlayer
+local Camera    = workspace.CurrentCamera
+local RemoteEvents = ReplicatedStorage:WaitForChild("RemoteEvents")
+local Character = LP.Character or LP.CharacterAdded:Wait()
+
+-- ───────────────────────────── LIBRARY ─────────────────────────────
+local R3X = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/aliazayduazaydu-cpu/R3X-library/refs/heads/main/Library"
+))()
+
+local Window = R3X:MakeWindow({
+    Name         = "Map Script v3",
+    IntroEnabled = true,
+    IntroText    = "Map Script v3 — Complete Edition",
+    SaveConfig   = false,
+    ShowIcon     = true,
+    Icon         = "map"
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              STATE GLOBAL
+-- ═══════════════════════════════════════════════════════════════════════════
+local State = {
+    -- Movement
+    walkSpeed          = 16,
+    jumpPower          = 50,
+    flyOn              = false,
+    flySpeed           = 80,
+    noclipOn           = false,
+    infJumpOn          = false,
+    antiAfkOn          = false,
+    gravityOn          = false,
+    gravityValue       = 196.2,
+
+    -- Combat
+    attackRange        = 50,
+    hitMultiplier      = 1,
+    autoKillOn         = false,
+    autoKillNoToolOn   = false,
+    reachOn            = false,
+    reachRange         = 200,
+    hitboxOn           = false,
+    hitboxSize         = 20,
+    autoTarget         = false,
+    autoTargetRange    = 300,
+
+    -- Trees
+    treeRadius         = 100,
+    autoBreakOn        = false,
+    autoBreakDelay     = 0.1,
+
+    -- Chests
+    autoOpenChests     = false,
+    autoOpenDelay      = 1.5,
+
+    -- Vacuum
+    vacuumDelay        = 0.05,
+    vacuumHold         = 2.5,
+    vacuumIncludeChests= true,
+    vacuumMode         = "pull", -- pull / orbit / stack
+
+    -- Pickup
+    pickupRadius       = 30,
+    autoPickupOn       = false,
+    autoPickupDelay    = 0.5,
+
+    -- Drop
+    selectedZone       = "Scrapper",
+    autoDropOn         = false,
+
+    -- ESP
+    espAnimals         = false,
+    espPlayers         = false,
+    espChests          = false,
+    espItems           = false,
+    espTrees           = false,
+    espNPCs            = false,
+    espTracers         = false,
+    espDistance        = true,
+
+    -- Camera / Visual
+    fullBright         = false,
+    noFog              = false,
+    fovValue           = 70,
+    fovLockOn          = false,
+
+    -- Misc
+    killCounter        = 0,
+    chestCounter       = 0,
+    itemCounter        = 0,
+    startTime          = tick(),
+
+    -- Internal
+    flyBV              = nil,
+    flyBG              = nil,
+    flyConn            = nil,
+    reachConn          = nil,
+    noToolAutoThread   = nil,
+    autoKillThread     = nil,
+    autoBreakThread    = nil,
+    autoChestThread    = nil,
+    autoPickupThread   = nil,
+    autoDropThread     = nil,
+    autoTargetThread   = nil,
+    espObjects         = {},
+    espTracerParts     = {},
+}
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              UTILITIES
+-- ═══════════════════════════════════════════════════════════════════════════
+local Util = {}
+
+function Util.getRoot()
+    if not Character or not Character.Parent then
+        Character = LP.Character
+        if not Character then return nil end
+    end
+    return Character:FindFirstChild("HumanoidRootPart")
+end
+
+function Util.getHum()
+    if not Character then return nil end
+    return Character:FindFirstChildOfClass("Humanoid")
+end
+
+function Util.getAxe()
+    local inv = LP:FindFirstChild("Inventory")
+    if not inv then return nil end
+    return inv:FindFirstChild("Old Axe")
+end
+
+function Util.getBag()
+    return LP:FindFirstChild("ItemBag")
+end
+
+function Util.partOf(inst)
+    if not inst then return nil end
+    if inst:IsA("BasePart") then return inst end
+    if inst:IsA("Model") then
+        return inst.PrimaryPart or inst:FindFirstChildWhichIsA("BasePart")
+    end
+    return nil
+end
+
+function Util.distance(inst, ref)
+    local p = Util.partOf(inst)
+    if not p then return math.huge end
+    ref = ref or Util.getRoot()
+    if not ref then return math.huge end
+    return (p.Position - ref.Position).Magnitude
+end
+
+function Util.notify(name, content, time)
+    pcall(function()
+        R3X:MakeNotification({
+            Name = name,
+            Content = content,
+            Time = time or 3
+        })
+    end)
+end
+
+function Util.log(msg)
+    print(string.format("[MapScript v3] %s", tostring(msg)))
+end
+
+function Util.safeCall(fn, ...)
+    local ok, err = pcall(fn, ...)
+    if not ok then
+        Util.log("Error: " .. tostring(err))
+    end
+    return ok
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          EVENT HELPERS
+-- ═══════════════════════════════════════════════════════════════════════════
+local Events = {}
+
+function Events.equipAxe()
+    local axe = Util.getAxe()
+    if not axe then return false end
+    Util.safeCall(function()
+        RemoteEvents:FindFirstChild("EquipItemHandle"):FireServer("FireAllClients", axe)
+    end)
+    return true
+end
+
+function Events.hitTree(tree)
+    local axe = Util.getAxe()
+    if not axe then return end
+    Util.safeCall(function()
+        RemoteEvents:FindFirstChild("PlayEnemyHitSound"):FireServer("FireAllClients", tree, axe)
+    end)
+end
+
+function Events.hitAnimal(animal)
+    local root = Util.getRoot()
+    if not root then return end
+    local hrp = animal:FindFirstChild("HumanoidRootPart")
+    local pos = hrp and hrp.Position or root.Position
+    local mult = math.max(1, math.floor(State.hitMultiplier or 1))
+    for i = 1, mult do
+        Util.safeCall(function()
+            RemoteEvents:FindFirstChild("RequestReplicateSound"):FireServer(
+                "FireAllClients",
+                "WeaponHit",
+                {
+                    Instance = Character.Head,
+                    Volume   = 0.4,
+                    FallbackPosition = pos
+                }
+            )
+        end)
+    end
+end
+
+function Events.startDrag(inst)
+    Util.safeCall(function()
+        RemoteEvents:FindFirstChild("RequestStartDraggingItem"):FireServer(inst)
+    end)
+end
+
+function Events.stopDrag(inst)
+    Util.safeCall(function()
+        RemoteEvents:FindFirstChild("StopDraggingItem"):FireServer(inst)
+    end)
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          ENTITY SCANNERS
+-- ═══════════════════════════════════════════════════════════════════════════
+local Scan = {}
+
+local HUMANLIKE = { "child", "trader", "cultist", "wolf", "alpha", "bear", "fox", "bunny", "bee", "kiwi" }
+
+function Scan.isAnimal(name)
+    local n = name:lower()
+    -- matches: Wolf, Alpha Wolf, Bear, Arctic Fox, Bunny, Bee, Kiwi
+    if n:find("wolf") or n:find("bear") or n:find("fox") or
+       n:find("bunny") or n:find("bee") or n:find("kiwi") then
+        return true
+    end
+    return false
+end
+
+function Scan.getAllAnimals()
+    local list = {}
+    local chars = workspace:FindFirstChild("Characters")
+    if not chars then return list end
+    for _, c in ipairs(chars:GetChildren()) do
+        if c:FindFirstChild("HumanoidRootPart") and Scan.isAnimal(c.Name) then
+            table.insert(list, c)
+        end
+    end
+    return list
+end
+
+function Scan.getAllNPCs()
+    local list = {}
+    local chars = workspace:FindFirstChild("Characters")
+    if not chars then return list end
+    for _, c in ipairs(chars:GetChildren()) do
+        if c:FindFirstChild("HumanoidRootPart") then
+            table.insert(list, c)
+        end
+    end
+    return list
+end
+
+function Scan.getAllChests()
+    local list = {}
+    local items = workspace:FindFirstChild("Items")
+    if not items then return list end
+    for _, o in ipairs(items:GetChildren()) do
+        if o.Name == "Item Chest" then
+            table.insert(list, o)
+        end
+    end
+    return list
+end
+
+function Scan.getAllItems()
+    local list = {}
+    local items = workspace:FindFirstChild("Items")
+    if not items then return list end
+    for _, o in ipairs(items:GetChildren()) do
+        if o.Name ~= "Item Chest" then
+            table.insert(list, o)
+        end
+    end
+    return list
+end
+
+function Scan.getAllTrees()
+    local list = {}
+    local map = workspace:FindFirstChild("Map")
+    if not map then return list end
+    local foliage = map:FindFirstChild("Foliage")
+    if not foliage then return list end
+    for _, t in ipairs(foliage:GetChildren()) do
+        table.insert(list, t)
+    end
+    return list
+end
+
+function Scan.getNearbyAnimals(radius)
+    radius = radius or State.attackRange or 50
+    local root = Util.getRoot()
+    if not root then return {} end
+    local list = {}
+    for _, a in ipairs(Scan.getAllAnimals()) do
+        local hrp = a:FindFirstChild("HumanoidRootPart")
+        if hrp and (hrp.Position - root.Position).Magnitude <= radius then
+            table.insert(list, a)
+        end
+    end
+    return list
+end
+
+function Scan.nearestAnimal(radius)
+    local root = Util.getRoot()
+    if not root then return nil, math.huge end
+    local best, bestDist = nil, math.huge
+    for _, a in ipairs(Scan.getAllAnimals()) do
+        local hrp = a:FindFirstChild("HumanoidRootPart")
+        if hrp then
+            local d = (hrp.Position - root.Position).Magnitude
+            if d <= radius and d < bestDist then
+                best, bestDist = a, d
+            end
+        end
+    end
+    return best, bestDist
+end
+
+function Scan.nearestTree(radius)
+    local root = Util.getRoot()
+    if not root then return nil, math.huge end
+    local best, bestDist = nil, math.huge
+    for _, t in ipairs(Scan.getAllTrees()) do
+        local p = Util.partOf(t)
+        if p then
+            local d = (p.Position - root.Position).Magnitude
+            if d <= radius and d < bestDist then
+                best, bestDist = t, d
+            end
+        end
+    end
+    return best, bestDist
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          PICKUP SYSTEM
+-- ═══════════════════════════════════════════════════════════════════════════
+local Pickup = {}
+
+function Pickup.findEmptySlot()
+    local bag = Util.getBag()
+    if not bag then return nil end
+    local children = bag:GetChildren()
+    -- try empty first
+    for _, slot in ipairs(children) do
+        if slot:GetAttribute("Empty") == true then
+            return slot
+        end
+    end
+    -- fallback: first slot
+    return children[1]
+end
+
+function Pickup.worldItem(worldItem)
+    if not worldItem or not worldItem.Parent then return false end
+    local slot = Pickup.findEmptySlot()
+    if not slot then return false end
+    Events.startDrag(worldItem)
+    task.wait(0.05)
+    Events.stopDrag(slot)
+    task.wait(0.05)
+    return true
+end
+
+function Pickup.radius(radius, onProgress)
+    radius = radius or State.pickupRadius or 30
+    local root = Util.getRoot()
+    if not root then return 0 end
+    local items = Scan.getAllItems()
+    local total = #items
+    local picked = 0
+    local idx = 0
+
+    for _, item in ipairs(items) do
+        idx = idx + 1
+        local p = Util.partOf(item)
+        if p and (p.Position - root.Position).Magnitude <= radius then
+            if Pickup.worldItem(item) then
+                picked = picked + 1
+                State.itemCounter = State.itemCounter + 1
+            end
+        end
+        if onProgress and idx % 10 == 0 then
+            onProgress(idx, total, picked)
+        end
+        task.wait(0.02)
+    end
+    return picked
+end
+
+function Pickup.allWithTeleport(onProgress)
+    local root = Util.getRoot()
+    if not root then return 0 end
+    local items = Scan.getAllItems()
+    local total = #items
+    local picked = 0
+    local idx = 0
+
+    for _, item in ipairs(items) do
+        idx = idx + 1
+        local p = Util.partOf(item)
+        if p then
+            root.CFrame = CFrame.new(p.Position + Vector3.new(0, 3, 0))
+            task.wait(0.05)
+            if Pickup.worldItem(item) then
+                picked = picked + 1
+                State.itemCounter = State.itemCounter + 1
+            end
+        end
+        if onProgress and idx % 5 == 0 then
+            onProgress(idx, total, picked)
+        end
+        task.wait(0.02)
+    end
+    return picked
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          DROP SYSTEM
+-- ═══════════════════════════════════════════════════════════════════════════
+local Drop = {}
+
+function Drop.getZones()
+    local zones = {}
+    local map = workspace:FindFirstChild("Map")
+    if not map then return zones end
+    local cg = map:FindFirstChild("Campground")
+    if not cg then return zones end
+    if cg:FindFirstChild("Scrapper") then zones["Scrapper"] = cg.Scrapper end
+    if cg:FindFirstChild("MainFire") then zones["MainFire"] = cg.MainFire end
+    return zones
+end
+
+function Drop.bagItemToZone(bagSlot, zonePart)
+    if not bagSlot or not zonePart then return false end
+    Events.startDrag(bagSlot)
+    task.wait(0.05)
+    Events.stopDrag(zonePart)
+    task.wait(0.05)
+    return true
+end
+
+function Drop.allToZone(zoneName, onProgress)
+    local zones = Drop.getZones()
+    local zone = zones[zoneName]
+    if not zone then
+        Util.notify("Error", "Zone " .. tostring(zoneName) .. " not found", 3)
+        return 0
+    end
+    local bag = Util.getBag()
+    if not bag then
+        Util.notify("Error", "No ItemBag", 3)
+        return 0
+    end
+    local slots = bag:GetChildren()
+    local total = #slots
+    local dropped = 0
+    local idx = 0
+    for _, slot in ipairs(slots) do
+        idx = idx + 1
+        if Drop.bagItemToZone(slot, zone) then
+            dropped = dropped + 1
+        end
+        if onProgress and idx % 5 == 0 then
+            onProgress(idx, total, dropped)
+        end
+        task.wait(0.02)
+    end
+    return dropped
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          PHYSICS VACUUM
+-- ═══════════════════════════════════════════════════════════════════════════
+local Vacuum = {}
+
+-- Helper: build a physics puller for a single part
+local function attachPhysics(part, mode, targetFn, opts)
+    opts = opts or {}
+    local att = Instance.new("Attachment")
+    att.Parent = part
+
+    local att2 = Instance.new("Attachment")
+    att2.Parent = part
+    att2.Position = Vector3.new(0, 1, 0)
+
+    local trail = Instance.new("Trail")
+    trail.Attachment0 = att
+    trail.Attachment1 = att2
+    trail.Lifetime = 0.35
+    trail.WidthScale = NumberSequence.new(0.5)
+    trail.Color = ColorSequence.new(opts.color or Color3.fromRGB(0, 255, 170))
+    trail.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0),
+        NumberSequenceKeypoint.new(1, 1)
+    })
+    trail.Parent = part
+
+    local ap = Instance.new("AlignPosition")
+    ap.MaxForce = opts.maxForce or 1e7
+    ap.Responsiveness = opts.responsiveness or 40
+    ap.Mode = Enum.PositionAlignmentMode.OneAttachment
+    ap.Attachment0 = att
+    ap.Position = targetFn()
+    ap.Parent = part
+
+    local ao = Instance.new("AlignOrientation")
+    ao.MaxTorque = 1e6
+    ao.Responsiveness = 30
+    ao.Mode = Enum.OrientationAlignmentMode.OneAttachment
+    ao.Attachment0 = att
+    ao.Parent = part
+
+    return {
+        att = att,
+        att2 = att2,
+        trail = trail,
+        ap = ap,
+        ao = ao,
+        cleanup = function()
+            pcall(function() ap:Destroy() end)
+            pcall(function() ao:Destroy() end)
+            pcall(function() trail:Destroy() end)
+            pcall(function() att:Destroy() end)
+            pcall(function() att2:Destroy() end)
+        end,
+        update = function(target)
+            pcall(function() ap.Position = target end)
+        end
+    }
+end
+
+-- Open chest helper used by vacuum
+local function tryOpenChest(chest)
+    local interaction
+    for _, d in ipairs(chest:GetDescendants()) do
+        if d.Name == "ProximityInteraction" then interaction = d; break end
+    end
+    if not interaction then return false end
+    Util.safeCall(function()
+        if interaction:IsA("ProximityPrompt") then
+            if Character and Character:FindFirstChild("Head") then
+                interaction:FireProximityPrompt(Character, Character.Head, true)
+            end
+        elseif interaction:IsA("ClickDetector") then
+            fireclickdetector(interaction)
+        end
+    end)
+    return true
+end
+
+function Vacuum.pullFarFirst(opts, onProgress)
+    opts = opts or {}
+    local includeChests = opts.includeChests ~= false
+    local speed = opts.speed or State.vacuumDelay or 0.05
+    local holdTime = opts.holdTime or State.vacuumHold or 2.5
+    local mode = opts.mode or State.vacuumMode or "pull"
+
+    local root = Util.getRoot()
+    if not root then return 0 end
+    local itemsFolder = workspace:FindFirstChild("Items")
+    if not itemsFolder then return 0 end
+
+    -- Collect entries
+    local entries = {}
+    for _, it in ipairs(itemsFolder:GetChildren()) do
+        local p = Util.partOf(it)
+        if p then
+            table.insert(entries, {
+                item = it,
+                part = p,
+                dist = (p.Position - root.Position).Magnitude,
+                isChest = (it.Name == "Item Chest")
+            })
+        end
+    end
+
+    -- Sort descending (furthest first)
+    table.sort(entries, function(a, b) return a.dist > b.dist end)
+
+    Util.notify("Vacuum", string.format("Pulling %d objects (furthest first)", #entries), 3)
+
+    local handled = 0
+    local total = #entries
+    local functions = {} -- store cleanup functions
+
+    -- Fire all in parallel with spaced starts
+    for i, entry in ipairs(entries) do
+        local idx = i
+        task.spawn(function()
+            -- open chest first if applicable
+            if entry.isChest and includeChests then
+                tryOpenChest(entry.item)
+                task.wait(0.1)
+                State.chestCounter = State.chestCounter + 1
+            end
+
+            local part = entry.part
+            if not part.Parent then return end
+
+            part.Anchored = false
+            part.CanCollide = false
+
+            local targetFn
+            if mode == "pull" then
+                targetFn = function()
+                    local r = Util.getRoot()
+                    return (r and r.Position or root.Position) + Vector3.new(0, 3, 0)
+                end
+            elseif mode == "orbit" then
+                local angle = i * 0.6
+                targetFn = function()
+                    local r = Util.getRoot()
+                    local base = r and r.Position or root.Position
+                    return base + Vector3.new(math.cos(angle) * 6, 3, math.sin(angle) * 6)
+                end
+            elseif mode == "stack" then
+                targetFn = function()
+                    local r = Util.getRoot()
+                    local base = r and r.Position or root.Position
+                    return base + Vector3.new(0, 3 + (i % 8) * 1.5, 0)
+                end
+            else
+                targetFn = function()
+                    local r = Util.getRoot()
+                    return (r and r.Position or root.Position) + Vector3.new(0, 3, 0)
+                end
+            end
+
+            local handle = attachPhysics(part, mode, targetFn, {
+                color = entry.isChest and Color3.fromRGB(255, 200, 0)
+                                   or Color3.fromRGB(0, 255, 170)
+            })
+            table.insert(functions, handle)
+
+            local t0 = tick()
+            while tick() - t0 < holdTime do
+                handle.update(targetFn())
+                task.wait(0.03)
+            end
+
+            handle.cleanup()
+            handled = handled + 1
+            if onProgress then onProgress(handled, total) end
+        end)
+        task.wait(speed)
+    end
+
+    task.wait(holdTime + 0.5)
+
+    for _, fn in ipairs(functions) do
+        if fn.cleanup then pcall(fn.cleanup) end
+    end
+
+    Util.notify("Vacuum", string.format("Pulled %d objects", handled), 3)
+    return handled
+end
+
+-- ─── INSTANT BRING (teleport, not physics) ───────────────────────────
+function Vacuum.bringAll(formation)
+    formation = formation or "circle"
+    local root = Util.getRoot()
+    if not root then return 0 end
+    local itemsFolder = workspace:FindFirstChild("Items")
+    if not itemsFolder then return 0 end
+
+    local items = itemsFolder:GetChildren()
+    local base = root.Position
+    local count = 0
+
+    for i, item in ipairs(items) do
+        local p = Util.partOf(item)
+        if p then
+            local offset
+            if formation == "circle" then
+                local ang = i * 0.5
+                local rad = 3 + (i % 20) * 0.3
+                offset = Vector3.new(math.cos(ang) * rad, 2, math.sin(ang) * rad)
+            elseif formation == "grid" then
+                local size = math.ceil(math.sqrt(#items))
+                local row = math.floor((i - 1) / size)
+                local col = (i - 1) % size
+                offset = Vector3.new((col - size/2) * 4, 2, (row - size/2) * 4)
+            elseif formation == "stack" then
+                offset = Vector3.new(0, 2 + (i % 30) * 1.2, 0)
+            else
+                offset = Vector3.new(i % 10, 2, i % 10)
+            end
+            Util.safeCall(function()
+                if item:IsA("Model") then
+                    item:PivotTo(CFrame.new(base + offset))
+                else
+                    item.CFrame = CFrame.new(base + offset)
+                end
+            end)
+            count = count + 1
+        end
+    end
+    return count
+end
+
+-- ─── SQUARE FORMATION IN FRONT ───────────────────────────────────────
+function Vacuum.pullSquareInFront(spacing, offsetDist)
+    spacing = spacing or 6
+    offsetDist = offsetDist or 15
+    local root = Util.getRoot()
+    if not root then return 0 end
+    local itemsFolder = workspace:FindFirstChild("Items")
+    if not itemsFolder then return 0 end
+
+    local items = itemsFolder:GetChildren()
+    local side = math.ceil(math.sqrt(#items))
+    local halfSide = (side * spacing) / 2
+    local cf = root.CFrame
+    local center = cf.Position + cf.LookVector * (offsetDist + halfSide)
+
+    local count = 0
+    for i, item in ipairs(items) do
+        local row = math.floor((i - 1) / side)
+        local col = (i - 1) % side
+        local ox = (col - (side - 1) / 2) * spacing
+        local oz = (row - (side - 1) / 2) * spacing
+        local pos = center + cf.RightVector * ox + cf.LookVector * oz
+        Util.safeCall(function()
+            if item:IsA("Model") then
+                item:PivotTo(CFrame.new(pos))
+            else
+                item.CFrame = CFrame.new(pos)
+            end
+        end)
+        count = count + 1
+    end
+    return count
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          ESP SYSTEM
+-- ═══════════════════════════════════════════════════════════════════════════
+local ESP = {}
+
+function ESP.create(inst, color, label, distance)
+    local bb = Instance.new("BillboardGui")
+    bb.Name = "ESP_" .. inst.Name
+    bb.Adornee = inst
+    bb.Size = UDim2.new(0, 140, 0, 34)
+    bb.StudsOffset = Vector3.new(0, 3, 0)
+    bb.AlwaysOnTop = true
+
+    local tl = Instance.new("TextLabel")
+    tl.Size = UDim2.new(1, 0, 1, 0)
+    tl.BackgroundTransparency = 1
+    tl.TextColor3 = color
+    tl.TextStrokeTransparency = 0
+    tl.Font = Enum.Font.GothamBold
+    tl.TextSize = 14
+    tl.Text = label or inst.Name
+    tl.Parent = bb
+
+    local hl = Instance.new("Highlight")
+    hl.FillColor = color
+    hl.OutlineColor = color
+    hl.FillTransparency = 0.6
+    hl.OutlineTransparency = 0.1
+    hl.Parent = inst
+
+    bb.Parent = inst
+
+    return { bb = bb, tl = tl, hl = hl, adornee = inst }
+end
+
+function ESP.clear(filter)
+    for inst, obj in pairs(State.espObjects) do
+        if (not filter) or filter(inst) then
+            if obj.bb then pcall(function() obj.bb:Destroy() end) end
+            if obj.hl then pcall(function() obj.hl:Destroy() end) end
+            State.espObjects[inst] = nil
+        end
+    end
+end
+
+function ESP.updateDistances()
+    local root = Util.getRoot()
+    if not root then return end
+    for inst, obj in pairs(State.espObjects) do
+        if obj.tl and obj.tl.Parent then
+            local p = Util.partOf(inst)
+            if p then
+                local dist = (p.Position - root.Position).Magnitude
+                local baseLabel = obj.tl:GetAttribute("BaseLabel") or obj.tl.Text
+                if not obj.tl:GetAttribute("BaseLabel") then
+                    obj.tl:SetAttribute("BaseLabel", baseLabel)
+                end
+                obj.tl.Text = string.format("%s [%d]", obj.tl:GetAttribute("BaseLabel"), math.floor(dist))
+            end
+        end
+    end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          COMBAT SYSTEM
+-- ═══════════════════════════════════════════════════════════════════════════
+local Combat = {}
+
+function Combat.autoKillLoop()
+    State.autoKillThread = task.spawn(function()
+        while State.autoKillOn do
+            local root = Util.getRoot()
+            if root then
+                Events.equipAxe()
+                local rad = State.attackRange or 50
+                for _, a in ipairs(Scan.getNearbyAnimals(rad)) do
+                    Events.hitAnimal(a)
+                end
+            end
+            task.wait(0.12)
+        end
+    end)
+end
+
+function Combat.autoKillNoToolLoop()
+    State.noToolAutoThread = task.spawn(function()
+        while State.autoKillNoToolOn do
+            local root = Util.getRoot()
+            if root then
+                local rad = State.attackRange or 50
+                for _, a in ipairs(Scan.getNearbyAnimals(rad)) do
+                    Events.hitAnimal(a)
+                end
+            end
+            task.wait(0.1)
+        end
+    end)
+end
+
+function Combat.reachLoop()
+    State.reachConn = RunService.Heartbeat:Connect(function()
+        local root = Util.getRoot()
+        if not root then return end
+        local rad = State.reachRange or 200
+        for _, a in ipairs(Scan.getAllAnimals()) do
+            local hrp = a:FindFirstChild("HumanoidRootPart")
+            if hrp and (hrp.Position - root.Position).Magnitude <= rad then
+                Events.hitAnimal(a)
+            end
+        end
+    end)
+end
+
+function Combat.autoTargetLoop()
+    State.autoTargetThread = task.spawn(function()
+        while State.autoTarget do
+            local root = Util.getRoot()
+            if root then
+                local target, _ = Scan.nearestAnimal(State.autoTargetRange or 300)
+                if target then
+                    local hrp = target:FindFirstChild("HumanoidRootPart")
+                    if hrp then
+                        Camera.CFrame = CFrame.new(Camera.CFrame.Position, hrp.Position)
+                    end
+                end
+            end
+            task.wait(0.05)
+        end
+    end)
+end
+
+function Combat.hitboxLoop()
+    task.spawn(function()
+        while State.hitboxOn do
+            local size = State.hitboxSize or 20
+            for _, a in ipairs(Scan.getAllAnimals()) do
+                local hrp = a:FindFirstChild("HumanoidRootPart")
+                if hrp then
+                    hrp.Size = Vector3.new(size, size, size)
+                    hrp.Transparency = 0.7
+                    hrp.CanCollide = false
+                end
+            end
+            task.wait(0.4)
+        end
+    end)
+end
+
+function Combat.killAll(radius)
+    radius = radius or 800
+    local root = Util.getRoot()
+    if not root then return 0 end
+    Events.equipAxe()
+    task.wait(0.1)
+    local count = 0
+    for _, a in ipairs(Scan.getAllAnimals()) do
+        local hrp = a:FindFirstChild("HumanoidRootPart")
+        if hrp and (hrp.Position - root.Position).Magnitude <= radius then
+            Events.hitAnimal(a)
+            count = count + 1
+            task.wait(0.04)
+        end
+    end
+    State.killCounter = State.killCounter + count
+    return count
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          TREE SYSTEM
+-- ═══════════════════════════════════════════════════════════════════════════
+local Trees = {}
+
+function Trees.breakInRadius(radius, onProgress)
+    radius = radius or State.treeRadius or 100
+    if not Events.equipAxe() then
+        Util.notify("Error", "No Old Axe", 3)
+        return 0
+    end
+    task.wait(0.15)
+    local root = Util.getRoot()
+    if not root then return 0 end
+    local trees = Scan.getAllTrees()
+    local total = #trees
+    local count = 0
+    local idx = 0
+
+    for _, tree in ipairs(trees) do
+        idx = idx + 1
+        local p = Util.partOf(tree)
+        if p and (p.Position - root.Position).Magnitude <= radius then
+            Events.hitTree(tree)
+            count = count + 1
+        end
+        if onProgress and idx % 20 == 0 then
+            onProgress(idx, total, count)
+        end
+        task.wait(0.04)
+    end
+    return count
+end
+
+function Trees.autoBreakLoop()
+    State.autoBreakThread = task.spawn(function()
+        while State.autoBreakOn do
+            local root = Util.getRoot()
+            if root then
+                Events.equipAxe()
+                local nearest = Scan.nearestTree(State.treeRadius or 100)
+                if nearest then
+                    Events.hitTree(nearest)
+                end
+            end
+            task.wait(State.autoBreakDelay or 0.1)
+        end
+    end)
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          CHEST SYSTEM
+-- ═══════════════════════════════════════════════════════════════════════════
+
+function Chest_openAll(onProgress)
+    local chests = Scan.getAllChests()
+    local total = #chests
+    local opened = 0
+    local idx = 0
+    local root = Util.getRoot()
+    if not root then return 0 end
+
+    for _, chest in ipairs(chests) do
+        idx = idx + 1
+        local p = Util.partOf(chest)
+        if p then
+            -- teleport to chest
+            root.CFrame = CFrame.new(p.Position + Vector3.new(0, 4, 0))
+            task.wait(0.08)
+            if tryOpenChest(chest) then
+                opened = opened + 1
+                State.chestCounter = State.chestCounter + 1
+            end
+            task.wait(0.08)
+        end
+        if onProgress and idx % 3 == 0 then
+            onProgress(idx, total, opened)
+        end
+    end
+    return opened
+end
+
+local function autoChestLoop()
+    State.autoChestThread = task.spawn(function()
+        while State.autoOpenChests do
+            local root = Util.getRoot()
+            if root then
+                local chests = Scan.getAllChests()
+                for _, chest in ipairs(chests) do
+                    local p = Util.partOf(chest)
+                    if p then
+                        if (p.Position - root.Position).Magnitude > 20 then
+                            root.CFrame = CFrame.new(p.Position + Vector3.new(0, 4, 0))
+                            task.wait(0.1)
+                        end
+                        if tryOpenChest(chest) then
+                            State.chestCounter = State.chestCounter + 1
+                        end
+                        task.wait(0.15)
+                    end
+                end
+            end
+            task.wait(State.autoOpenDelay or 1.5)
+        end
+    end)
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          MOVEMENT SYSTEM
+-- ═══════════════════════════════════════════════════════════════════════════
+local Movement = {}
+
+function Movement.applySpeed(v)
+    State.walkSpeed = v
+    local h = Util.getHum()
+    if h then h.WalkSpeed = v end
+end
+
+function Movement.applyJump(v)
+    State.jumpPower = v
+    local h = Util.getHum()
+    if h then h.JumpPower = v end
+end
+
+function Movement.startFly()
+    local r = Util.getRoot()
+    local h = Util.getHum()
+    if not r or not h then return end
+
+    if State.flyBV then State.flyBV:Destroy() end
+    if State.flyBG then State.flyBG:Destroy() end
+    if State.flyConn then State.flyConn:Disconnect() end
+
+    State.flyBV = Instance.new("BodyVelocity")
+    State.flyBV.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+    State.flyBV.Velocity = Vector3.zero
+    State.flyBV.Parent = r
+
+    State.flyBG = Instance.new("BodyGyro")
+    State.flyBG.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
+    State.flyBG.P = 5000
+    State.flyBG.Parent = r
+
+    State.flyConn = RunService.RenderStepped:Connect(function()
+        local cam = workspace.CurrentCamera
+        local move = Vector3.zero
+        local spd = State.flySpeed or 80
+
+        if h.MoveDirection.Magnitude > 0 then
+            move = cam.CFrame:VectorToWorldSpace(h.MoveDirection) * spd
+        end
+
+        local map = {
+            [Enum.KeyCode.W]         = cam.CFrame.LookVector,
+            [Enum.KeyCode.S]         = -cam.CFrame.LookVector,
+            [Enum.KeyCode.A]         = -cam.CFrame.RightVector,
+            [Enum.KeyCode.D]         = cam.CFrame.RightVector,
+            [Enum.KeyCode.Space]     = Vector3.new(0, 1, 0),
+            [Enum.KeyCode.LeftShift] = Vector3.new(0, -1, 0),
+        }
+        for k, d in pairs(map) do
+            if UserInputService:IsKeyDown(k) then
+                move = move + d * spd
+            end
+        end
+        State.flyBV.Velocity = move
+        State.flyBG.CFrame = cam.CFrame
+    end)
+end
+
+function Movement.stopFly()
+    if State.flyConn then State.flyConn:Disconnect(); State.flyConn = nil end
+    if State.flyBV then State.flyBV:Destroy(); State.flyBV = nil end
+    if State.flyBG then State.flyBG:Destroy(); State.flyBG = nil end
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          TELEPORT SYSTEM
+-- ═══════════════════════════════════════════════════════════════════════════
+local Teleport = {}
+
+function Teleport.toChar(name)
+    local chars = workspace:FindFirstChild("Characters")
+    if not chars then return false end
+    local target = chars:FindFirstChild(name)
+    if not target then
+        Util.notify("Error", name .. " not found", 3)
+        return false
+    end
+    local p = Util.partOf(target)
+    local root = Util.getRoot()
+    if p and root then
+        root.CFrame = CFrame.new(p.Position + Vector3.new(0, 3, 3))
+        return true
+    end
+    return false
+end
+
+function Teleport.toPosition(pos)
+    local root = Util.getRoot()
+    if root then
+        root.CFrame = CFrame.new(pos + Vector3.new(0, 3, 0))
+        return true
+    end
+    return false
+end
+
+function Teleport.toZone(zoneName)
+    local zones = Drop.getZones()
+    local zone = zones[zoneName]
+    if not zone then
+        Util.notify("Error", "Zone not found", 3)
+        return false
+    end
+    local p = Util.partOf(zone)
+    local root = Util.getRoot()
+    if p and root then
+        root.CFrame = CFrame.new(p.Position + Vector3.new(0, 5, 0))
+        return true
+    end
+    return false
+end
+
+function Teleport.toChest(index)
+    local chests = Scan.getAllChests()
+    local chest = chests[index]
+    if not chest then return false end
+    local p = Util.partOf(chest)
+    local root = Util.getRoot()
+    if p and root then
+        root.CFrame = CFrame.new(p.Position + Vector3.new(0, 4, 0))
+        return true
+    end
+    return false
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          ANTI-AFK / MISC
+-- ═══════════════════════════════════════════════════════════════════════════
+LP.Idled:Connect(function()
+    if State.antiAfkOn then
+        Util.safeCall(function()
+            VirtualUser:CaptureController()
+            VirtualUser:ClickButton2(Vector2.new())
+        end)
+    end
+end)
+
+-- Full bright helpers
+local function setFullBright(on)
+    if on then
+        Lighting.Ambient = Color3.fromRGB(255, 255, 255)
+        Lighting.OutdoorAmbient = Color3.fromRGB(255, 255, 255)
+        Lighting.Brightness = 2
+    else
+        Lighting.Ambient = Color3.fromRGB(70, 70, 70)
+        Lighting.OutdoorAmbient = Color3.fromRGB(70, 70, 70)
+        Lighting.Brightness = 1
+    end
+end
+
+local function setNoFog(on)
+    Lighting.FogEnd = on and 1e9 or 1000
+end
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          WINDOW / TABS
+-- ═══════════════════════════════════════════════════════════════════════════
+local MainTab    = Window:MakeTab({ Name = "Main",     Icon = "home" })
+local LootTab    = Window:MakeTab({ Name = "Loot",     Icon = "box" })
+local CombatTab  = Window:MakeTab({ Name = "Combat",   Icon = "sword" })
+local ESPTab     = Window:MakeTab({ Name = "ESP",      Icon = "eye" })
+local TpTab      = Window:MakeTab({ Name = "Teleport", Icon = "map" })
+local MoveTab    = Window:MakeTab({ Name = "Movement", Icon = "run" })
+local ExtraTab   = Window:MakeTab({ Name = "Tools",    Icon = "wrench" })
+local MiscTab    = Window:MakeTab({ Name = "Misc",     Icon = "settings" })
+local VisualTab  = Window:MakeTab({ Name = "Visual",   Icon = "image" })
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              MAIN TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+MainTab:AddSection({ Name = "🌲 Trees" })
+
+MainTab:AddSlider({
+    Name = "Tree Radius",
+    Min = 20, Max = 500, Default = 100, Increment = 10,
+    ValueName = " studs",
+    Callback = function(v) State.treeRadius = v end
+})
+
+MainTab:AddButton({
+    Name = "Break Trees in Radius",
+    Callback = function()
+        local n = Trees.breakInRadius(State.treeRadius)
+        Util.notify("Trees", "Hit " .. n .. " trees", 3)
+    end
+})
+
+MainTab:AddButton({
+    Name = "Break ALL Trees (Infinite Range)",
+    Callback = function()
+        local n = Trees.breakInRadius(99999)
+        Util.notify("Trees", "Hit " .. n .. " trees", 3)
+    end
+})
+
+MainTab:AddToggle({
+    Name = "Auto Break Nearest Tree",
+    Default = false,
+    Callback = function(v)
+        State.autoBreakOn = v
+        if v then Trees.autoBreakLoop() end
+    end
+})
+
+MainTab:AddSlider({
+    Name = "Auto Break Delay",
+    Min = 0.05, Max = 1, Default = 0.1, Increment = 0.05,
+    ValueName = "s",
+    Callback = function(v) State.autoBreakDelay = v end
+})
+
+MainTab:AddSection({ Name = "🎁 Chests" })
+
+MainTab:AddButton({
+    Name = "Open ALL Chests (Teleport + Prompt)",
+    Callback = function()
+        local n = Chest_openAll()
+        Util.notify("Chests", "Opened " .. n .. " chests", 3)
+    end
+})
+
+MainTab:AddToggle({
+    Name = "Auto Open Chests (Continuous)",
+    Default = false,
+    Callback = function(v)
+        State.autoOpenChests = v
+        if v then autoChestLoop() end
+    end
+})
+
+MainTab:AddSlider({
+    Name = "Auto Chest Delay",
+    Min = 0.5, Max = 5, Default = 1.5, Increment = 0.5,
+    ValueName = "s",
+    Callback = function(v) State.autoOpenDelay = v end
+})
+
+MainTab:AddButton({
+    Name = "Show Chest Count",
+    Callback = function()
+        local n = #Scan.getAllChests()
+        Util.notify("Chests", "Found " .. n .. " chests", 3)
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              LOOT TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+LootTab:AddSection({ Name = "🌪️ Physics Vacuum (Far End → Player)" })
+
+LootTab:AddSlider({
+    Name = "Vacuum Delay",
+    Min = 0.01, Max = 0.2, Default = 0.05, Increment = 0.01,
+    ValueName = "s",
+    Callback = function(v) State.vacuumDelay = v end
+})
+
+LootTab:AddSlider({
+    Name = "Physics Hold Time",
+    Min = 1, Max = 6, Default = 2.5, Increment = 0.5,
+    ValueName = "s",
+    Callback = function(v) State.vacuumHold = v end
+})
+
+LootTab:AddDropdown({
+    Name = "Vacuum Mode",
+    Options = { "pull", "orbit", "stack" },
+    Default = "pull",
+    Callback = function(v) State.vacuumMode = v end
+})
+
+LootTab:AddToggle({
+    Name = "Include Chest Opening (in vacuum)",
+    Default = true,
+    Callback = function(v) State.vacuumIncludeChests = v end
+})
+
+LootTab:AddButton({
+    Name = "🌪️ PHYSICS VACUUM FROM FAR END",
+    Callback = function()
+        Vacuum.pullFarFirst({
+            includeChests = State.vacuumIncludeChests,
+            speed = State.vacuumDelay,
+            holdTime = State.vacuumHold,
+            mode = State.vacuumMode
+        }, function(i, total)
+            if i % 10 == 0 then
+                Util.notify("Vacuum", string.format("%d/%d", i, total), 1)
+            end
+        end)
+    end
+})
+
+LootTab:AddButton({
+    Name = "🌪️ Physics Vacuum (NO Chests)",
+    Callback = function()
+        Vacuum.pullFarFirst({
+            includeChests = false,
+            speed = State.vacuumDelay,
+            holdTime = State.vacuumHold,
+            mode = State.vacuumMode
+        })
+    end
+})
+
+LootTab:AddButton({
+    Name = "🌪️ Physics Vacuum (Chests Only)",
+    Callback = function()
+        local root = Util.getRoot()
+        if not root then return end
+        local chests = Scan.getAllChests()
+        for _, chest in ipairs(chests) do
+            tryOpenChest(chest)
+            State.chestCounter = State.chestCounter + 1
+            task.wait(0.1)
+        end
+        Util.notify("Chests", "Opened " .. #chests .. " chests", 3)
+    end
+})
+
+LootTab:AddSection({ Name = "📦 Teleport Bring (Instant)" })
+
+LootTab:AddDropdown({
+    Name = "Formation",
+    Options = { "circle", "grid", "stack" },
+    Default = "circle",
+    Callback = function(v) State.bringFormation = v end
+})
+
+LootTab:AddButton({
+    Name = "Bring ALL Items (Formation)",
+    Callback = function()
+        local n = Vacuum.bringAll(State.bringFormation or "circle")
+        Util.notify("Bring", "Brought " .. n .. " items", 3)
+    end
+})
+
+LootTab:AddButton({
+    Name = "Pull ALL as SQUARE in Front",
+    Callback = function()
+        local n = Vacuum.pullSquareInFront(6, 15)
+        Util.notify("Square", "Arranged " .. n .. " items", 3)
+    end
+})
+
+LootTab:AddSection({ Name = "🤏 Pickup" })
+
+LootTab:AddSlider({
+    Name = "Pickup Radius",
+    Min = 5, Max = 200, Default = 30, Increment = 5,
+    ValueName = " studs",
+    Callback = function(v) State.pickupRadius = v end
+})
+
+LootTab:AddButton({
+    Name = "Pick Up Nearby Items",
+    Callback = function()
+        local n = Pickup.radius(State.pickupRadius)
+        Util.notify("Pickup", "Picked " .. n .. " items", 3)
+    end
+})
+
+LootTab:AddButton({
+    Name = "Full Pickup (TP + Grab All)",
+    Callback = function()
+        local n = Pickup.allWithTeleport()
+        Util.notify("Full Pickup", "Picked " .. n .. " items", 3)
+    end
+})
+
+LootTab:AddToggle({
+    Name = "Auto Pickup Nearby (Continuous)",
+    Default = false,
+    Callback = function(v)
+        State.autoPickupOn = v
+        if v then
+            State.autoPickupThread = task.spawn(function()
+                while State.autoPickupOn do
+                    Pickup.radius(State.pickupRadius)
+                    task.wait(State.autoPickupDelay or 0.5)
+                end
+            end)
+        end
+    end
+})
+
+LootTab:AddSlider({
+    Name = "Auto Pickup Delay",
+    Min = 0.2, Max = 3, Default = 0.5, Increment = 0.1,
+    ValueName = "s",
+    Callback = function(v) State.autoPickupDelay = v end
+})
+
+LootTab:AddSection({ Name = "📍 Drop Zones" })
+
+LootTab:AddDropdown({
+    Name = "Drop Location",
+    Options = { "Scrapper", "MainFire" },
+    Default = "Scrapper",
+    Callback = function(v) State.selectedZone = v end
+})
+
+LootTab:AddButton({
+    Name = "Drop ALL Bag → Selected Zone",
+    Callback = function()
+        local n = Drop.allToZone(State.selectedZone)
+        Util.notify("Drop", "Dropped " .. n .. " items", 3)
+    end
+})
+
+LootTab:AddButton({
+    Name = "Drop Bag → Scrapper",
+    Callback = function()
+        local n = Drop.allToZone("Scrapper")
+        Util.notify("Drop", "Dropped " .. n .. " → Scrapper", 3)
+    end
+})
+
+LootTab:AddButton({
+    Name = "Drop Bag → MainFire",
+    Callback = function()
+        local n = Drop.allToZone("MainFire")
+        Util.notify("Drop", "Dropped " .. n .. " → MainFire", 3)
+    end
+})
+
+LootTab:AddToggle({
+    Name = "Auto Drop Loop (continuous)",
+    Default = false,
+    Callback = function(v)
+        State.autoDropOn = v
+        if v then
+            State.autoDropThread = task.spawn(function()
+                while State.autoDropOn do
+                    Drop.allToZone(State.selectedZone)
+                    task.wait(2)
+                end
+            end)
+        end
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              COMBAT TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+CombatTab:AddSection({ Name = "🐺 Animal Killing" })
+
+CombatTab:AddSlider({
+    Name = "Attack Range",
+    Min = 5, Max = 800, Default = 50, Increment = 5,
+    ValueName = " studs",
+    Callback = function(v) State.attackRange = v end
+})
+
+CombatTab:AddSlider({
+    Name = "Hit Multiplier (Damage Boost)",
+    Min = 1, Max = 20, Default = 1, Increment = 1,
+    ValueName = "x",
+    Callback = function(v) State.hitMultiplier = v end
+})
+
+CombatTab:AddToggle({
+    Name = "Auto Kill Nearby Animals",
+    Default = false,
+    Callback = function(v)
+        State.autoKillOn = v
+        if v then Combat.autoKillLoop() end
+    end
+})
+
+CombatTab:AddToggle({
+    Name = "Auto Attack WITHOUT Tool",
+    Default = false,
+    Callback = function(v)
+        State.autoKillNoToolOn = v
+        if v then Combat.autoKillNoToolLoop() end
+    end
+})
+
+CombatTab:AddToggle({
+    Name = "Auto Target Nearest (Camera Lock)",
+    Default = false,
+    Callback = function(v)
+        State.autoTarget = v
+        if v then Combat.autoTargetLoop() end
+    end
+})
+
+CombatTab:AddSlider({
+    Name = "Auto Target Range",
+    Min = 50, Max = 800, Default = 300, Increment = 50,
+    ValueName = " studs",
+    Callback = function(v) State.autoTargetRange = v end
+})
+
+CombatTab:AddButton({
+    Name = "Kill ALL Animals (800 studs)",
+    Callback = function()
+        local n = Combat.killAll(800)
+        Util.notify("Kill", "Hit " .. n .. " animals", 3)
+    end
+})
+
+CombatTab:AddButton({
+    Name = "Kill ALL Animals (Infinite Range)",
+    Callback = function()
+        local n = Combat.killAll(99999)
+        Util.notify("Kill", "Hit " .. n .. " animals", 3)
+    end
+})
+
+CombatTab:AddSection({ Name = "📏 Hitbox" })
+
+CombatTab:AddSlider({
+    Name = "Hitbox Size",
+    Min = 2, Max = 50, Default = 20, Increment = 1,
+    ValueName = "x",
+    Callback = function(v) State.hitboxSize = v end
+})
+
+CombatTab:AddToggle({
+    Name = "Expand Animal Hitboxes",
+    Default = false,
+    Callback = function(v)
+        State.hitboxOn = v
+        if v then Combat.hitboxLoop() end
+    end
+})
+
+CombatTab:AddSection({ Name = "🎯 Reach Tool" })
+
+CombatTab:AddSlider({
+    Name = "Reach Range",
+    Min = 50, Max = 1500, Default = 200, Increment = 50,
+    ValueName = " studs",
+    Callback = function(v) State.reachRange = v end
+})
+
+CombatTab:AddToggle({
+    Name = "Reach Tool Active",
+    Default = false,
+    Callback = function(v)
+        State.reachOn = v
+        if v then
+            Events.equipAxe()
+            Combat.reachLoop()
+        elseif State.reachConn then
+            State.reachConn:Disconnect()
+            State.reachConn = nil
+        end
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              ESP TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+ESPTab:AddSection({ Name = "👁️ ESP Toggles" })
+
+ESPTab:AddToggle({
+    Name = "ESP Animals",
+    Default = false,
+    Callback = function(v)
+        State.espAnimals = v
+        if v then
+            task.spawn(function()
+                while State.espAnimals do
+                    for _, a in ipairs(Scan.getAllAnimals()) do
+                        local hrp = a:FindFirstChild("HumanoidRootPart")
+                        if hrp and not State.espObjects[a] then
+                            State.espObjects[a] = ESP.create(hrp, Color3.fromRGB(255, 60, 60), "🐺 " .. a.Name)
+                        end
+                    end
+                    task.wait(0.8)
+                end
+            end)
+        else
+            ESP.clear(function(i)
+                return workspace.Characters and i.Parent == workspace.Characters
+            end)
+        end
+    end
+})
+
+ESPTab:AddToggle({
+    Name = "ESP NPCs (Children, Cultists, Trader)",
+    Default = false,
+    Callback = function(v)
+        State.espNPCs = v
+        if v then
+            task.spawn(function()
+                while State.espNPCs do
+                    for _, c in ipairs(Scan.getAllNPCs()) do
+                        if not Scan.isAnimal(c.Name) then
+                            local hrp = c:FindFirstChild("HumanoidRootPart")
+                            if hrp and not State.espObjects[c] then
+                                State.espObjects[c] = ESP.create(hrp, Color3.fromRGB(255, 150, 0), "👶 " .. c.Name)
+                            end
+                        end
+                    end
+                    task.wait(0.8)
+                end
+            end)
+        else
+            ESP.clear(function(i)
+                return workspace.Characters and i.Parent == workspace.Characters and not Scan.isAnimal(i.Name)
+            end)
+        end
+    end
+})
+
+ESPTab:AddToggle({
+    Name = "ESP Players",
+    Default = false,
+    Callback = function(v)
+        State.espPlayers = v
+        if v then
+            task.spawn(function()
+                while State.espPlayers do
+                    for _, p in ipairs(Players:GetPlayers()) do
+                        if p ~= LP and p.Character then
+                            local hrp = p.Character:FindFirstChild("HumanoidRootPart")
+                            if hrp and not State.espObjects[p.Character] then
+                                State.espObjects[p.Character] = ESP.create(hrp, Color3.fromRGB(60, 255, 60), "👤 " .. p.Name)
+                            end
+                        end
+                    end
+                    task.wait(0.8)
+                end
+            end)
+        else
+            for _, p in ipairs(Players:GetPlayers()) do
+                if p.Character and State.espObjects[p.Character] then
+                    local o = State.espObjects[p.Character]
+                    if o.bb then pcall(function() o.bb:Destroy() end) end
+                    if o.hl then pcall(function() o.hl:Destroy() end) end
+                    State.espObjects[p.Character] = nil
+                end
+            end
+        end
+    end
+})
+
+ESPTab:AddToggle({
+    Name = "ESP Chests",
+    Default = false,
+    Callback = function(v)
+        State.espChests = v
+        if v then
+            task.spawn(function()
+                while State.espChests do
+                    for _, o in ipairs(Scan.getAllChests()) do
+                        if not State.espObjects[o] then
+                            local main = Util.partOf(o)
+                            if main then
+                                State.espObjects[o] = ESP.create(main, Color3.fromRGB(255, 200, 0), "🎁 Chest")
+                            end
+                        end
+                    end
+                    task.wait(1)
+                end
+            end)
+        else
+            ESP.clear(function(i)
+                return i.Name == "Item Chest"
+            end)
+        end
+    end
+})
+
+ESPTab:AddToggle({
+    Name = "ESP All Items",
+    Default = false,
+    Callback = function(v)
+        State.espItems = v
+        if v then
+            task.spawn(function()
+                while State.espItems do
+                    for _, o in ipairs(Scan.getAllItems()) do
+                        if not State.espObjects[o] then
+                            local p = Util.partOf(o)
+                            if p then
+                                State.espObjects[o] = ESP.create(p, Color3.fromRGB(0, 200, 255), "📦 " .. o.Name)
+                            end
+                        end
+                    end
+                    task.wait(1.2)
+                end
+            end)
+        else
+            ESP.clear(function(i)
+                return i.Parent == workspace.Items and i.Name ~= "Item Chest"
+            end)
+        end
+    end
+})
+
+ESPTab:AddToggle({
+    Name = "ESP Trees",
+    Default = false,
+    Callback = function(v)
+        State.espTrees = v
+        if v then
+            task.spawn(function()
+                while State.espTrees do
+                    local foliage = workspace.Map and workspace.Map:FindFirstChild("Foliage")
+                    if foliage then
+                        for _, o in ipairs(foliage:GetChildren()) do
+                            if not State.espObjects[o] then
+                                local p = Util.partOf(o)
+                                if p then
+                                    State.espObjects[o] = ESP.create(p, Color3.fromRGB(0, 255, 100), "🌲")
+                                end
+                            end
+                        end
+                    end
+                    task.wait(2)
+                end
+            end)
+        else
+            ESP.clear(function(i)
+                return workspace.Map and workspace.Map.Foliage and i:IsDescendantOf(workspace.Map.Foliage)
+            end)
+        end
+    end
+})
+
+ESPTab:AddSection({ Name = "📐 ESP Options" })
+
+ESPTab:AddToggle({
+    Name = "Show Distance in ESP",
+    Default = true,
+    Callback = function(v)
+        State.espDistance = v
+        if v then
+            task.spawn(function()
+                while State.espDistance do
+                    ESP.updateDistances()
+                    task.wait(0.5)
+                end
+            end)
+        end
+    end
+})
+
+ESPTab:AddButton({
+    Name = "Clear All ESP",
+    Callback = function()
+        ESP.clear()
+        State.espAnimals = false
+        State.espPlayers = false
+        State.espChests  = false
+        State.espItems   = false
+        State.espTrees   = false
+        State.espNPCs    = false
+        Util.notify("ESP", "Cleared", 2)
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              TELEPORT TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+TpTab:AddSection({ Name = "👶 Lost Children" })
+
+for _, n in ipairs({ "Lost Child", "Lost Child2", "Lost Child3", "Lost Child4" }) do
+    TpTab:AddButton({
+        Name = "Teleport → " .. n,
+        Callback = function()
+            Teleport.toChar(n)
+            Util.notify("TP", "→ " .. n, 2)
+        end
+    })
+end
+
+TpTab:AddSection({ Name = "🐺 Animals" })
+
+for _, n in ipairs({ "Alpha Wolf", "Wolf", "Bear", "Arctic Fox", "Bunny", "Bee", "Kiwi" }) do
+    TpTab:AddButton({
+        Name = "→ " .. n,
+        Callback = function()
+            Teleport.toChar(n)
+            Util.notify("TP", "→ " .. n, 2)
+        end
+    })
+end
+
+TpTab:AddSection({ Name = "👤 NPCs" })
+
+for _, n in ipairs({ "Cultist", "Crossbow Cultist", "Pelt Trader" }) do
+    TpTab:AddButton({
+        Name = "→ " .. n,
+        Callback = function()
+            Teleport.toChar(n)
+            Util.notify("TP", "→ " .. n, 2)
+        end
+    })
+end
+
+TpTab:AddSection({ Name = "🏕️ Campground" })
+
+TpTab:AddButton({
+    Name = "→ Scrapper",
+    Callback = function()
+        Teleport.toZone("Scrapper")
+        Util.notify("TP", "→ Scrapper", 2)
+    end
+})
+
+TpTab:AddButton({
+    Name = "→ MainFire",
+    Callback = function()
+        Teleport.toZone("MainFire")
+        Util.notify("TP", "→ MainFire", 2)
+    end
+})
+
+TpTab:AddSection({ Name = "🎁 Chest Teleport" })
+
+TpTab:AddTextbox({
+    Name = "Chest # (1-99)",
+    Default = "1",
+    TextDisappear = false,
+    Callback = function(text)
+        State.chestTargetIndex = tonumber(text) or 1
+    end
+})
+
+TpTab:AddButton({
+    Name = "Teleport → Chest #N",
+    Callback = function()
+        Teleport.toChest(State.chestTargetIndex or 1)
+        Util.notify("TP", "→ Chest #" .. (State.chestTargetIndex or 1), 2)
+    end
+})
+
+TpTab:AddButton({
+    Name = "Teleport → Next Chest (Auto)",
+    Callback = function()
+        local chests = Scan.getAllChests()
+        if #chests == 0 then
+            Util.notify("TP", "No chests found", 2)
+            return
+        end
+        State.chestIndex = (State.chestIndex or 0) + 1
+        if State.chestIndex > #chests then State.chestIndex = 1 end
+        Teleport.toChest(State.chestIndex)
+        Util.notify("TP", "→ Chest " .. State.chestIndex .. "/" .. #chests, 2)
+    end
+})
+
+TpTab:AddSection({ Name = "📌 Custom Position" })
+
+TpTab:AddTextbox({
+    Name = "X,Y,Z (comma separated)",
+    Default = "",
+    TextDisappear = false,
+    Callback = function(text)
+        local x, y, z = text:match("([%-%d%.]+),?%s*([%-%d%.]+),?%s*([%-%d%.]+)")
+        if x and y and z then
+            State.customPos = Vector3.new(tonumber(x), tonumber(y), tonumber(z))
+        end
+    end
+})
+
+TpTab:AddButton({
+    Name = "Teleport → Custom",
+    Callback = function()
+        if State.customPos then
+            Teleport.toPosition(State.customPos)
+            Util.notify("TP", "→ Custom", 2)
+        else
+            Util.notify("Error", "Set position first", 3)
+        end
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              MOVEMENT TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+MoveTab:AddSection({ Name = "💨 Speed & Jump" })
+
+MoveTab:AddSlider({
+    Name = "Walk Speed",
+    Min = 16, Max = 600, Default = 16, Increment = 1,
+    ValueName = " spd",
+    Callback = function(v) Movement.applySpeed(v) end
+})
+
+MoveTab:AddSlider({
+    Name = "Jump Power",
+    Min = 50, Max = 500, Default = 50, Increment = 5,
+    ValueName = " jp",
+    Callback = function(v) Movement.applyJump(v) end
+})
+
+MoveTab:AddSection({ Name = "🕊️ Fly (Physics, Mobile Friendly)" })
+
+MoveTab:AddSlider({
+    Name = "Fly Speed",
+    Min = 20, Max = 300, Default = 80, Increment = 10,
+    ValueName = " spd",
+    Callback = function(v) State.flySpeed = v end
+})
+
+MoveTab:AddToggle({
+    Name = "Fly (Active)",
+    Default = false,
+    Callback = function(v)
+        State.flyOn = v
+        if v then Movement.startFly() else Movement.stopFly() end
+    end
+})
+
+MoveTab:AddSection({ Name = "🚪 Movement Modifiers" })
+
+MoveTab:AddToggle({
+    Name = "Noclip",
+    Default = false,
+    Callback = function(v)
+        State.noclipOn = v
+        if v then
+            task.spawn(function()
+                while State.noclipOn do
+                    if Character then
+                        for _, p in ipairs(Character:GetDescendants()) do
+                            if p:IsA("BasePart") then p.CanCollide = false end
+                        end
+                    end
+                    task.wait(0.2)
+                end
+            end)
+        end
+    end
+})
+
+MoveTab:AddToggle({
+    Name = "Infinite Jump",
+    Default = false,
+    Callback = function(v) State.infJumpOn = v end
+})
+
+UserInputService.JumpRequest:Connect(function()
+    if State.infJumpOn then
+        local h = Util.getHum()
+        if h then h:ChangeState(Enum.HumanoidStateType.Jumping) end
+    end
+end)
+
+MoveTab:AddToggle({
+    Name = "Change Gravity",
+    Default = false,
+    Callback = function(v)
+        State.gravityOn = v
+        workspace.Gravity = v and State.gravityValue or 196.2
+    end
+})
+
+MoveTab:AddSlider({
+    Name = "Gravity Value",
+    Min = 50, Max = 500, Default = 196.2, Increment = 10,
+    ValueName = "",
+    Callback = function(v)
+        State.gravityValue = v
+        if State.gravityOn then workspace.Gravity = v end
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              TOOLS TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+ExtraTab:AddSection({ Name = "🔥 Full Farm Combos" })
+
+ExtraTab:AddButton({
+    Name = "⚡ FULL FARM (Kill + Vacuum + Chests + Pickup)",
+    Callback = function()
+        task.spawn(function()
+            Util.notify("Farm", "Starting full farm...", 3)
+            Events.equipAxe()
+            task.wait(0.2)
+
+            -- Kill all
+            Combat.killAll(800)
+            task.wait(0.5)
+
+            -- Vacuum with chests
+            Vacuum.pullFarFirst({
+                includeChests = true,
+                speed = State.vacuumDelay,
+                holdTime = State.vacuumHold,
+                mode = State.vacuumMode
+            })
+            task.wait(1)
+
+            -- Pickup all
+            Pickup.allWithTeleport()
+
+            Util.notify("Farm", "Full farm complete ✅", 4)
+        end)
+    end
+})
+
+ExtraTab:AddButton({
+    Name = "🔄 Full Cycle (Kill → Vacuum → Pickup → Drop)",
+    Callback = function()
+        task.spawn(function()
+            Util.notify("Cycle", "Starting full cycle...", 3)
+
+            -- Kill
+            Events.equipAxe()
+            task.wait(0.15)
+            Combat.killAll(800)
+            task.wait(0.5)
+
+            -- Vacuum
+            Vacuum.pullFarFirst({
+                includeChests = true,
+                speed = State.vacuumDelay,
+                holdTime = State.vacuumHold,
+                mode = State.vacuumMode
+            })
+
+            -- Pickup
+            Pickup.allWithTeleport()
+
+            -- Drop at Scrapper
+            Drop.allToZone("Scrapper")
+
+            Util.notify("Cycle", "Full cycle complete ✅", 4)
+        end)
+    end
+})
+
+ExtraTab:AddButton({
+    Name = "🧹 Clean Sweep (All in One)",
+    Callback = function()
+        task.spawn(function()
+            Util.notify("Sweep", "Kill + Trees + Chests + Vacuum + Pickup + Drop", 4)
+            Events.equipAxe()
+            task.wait(0.15)
+
+            Combat.killAll(800)
+            task.wait(0.3)
+
+            Trees.breakInRadius(200)
+            task.wait(0.3)
+
+            Chest_openAll()
+            task.wait(0.3)
+
+            Vacuum.pullFarFirst({
+                includeChests = true,
+                speed = 0.04,
+                holdTime = 2
+            })
+            task.wait(0.5)
+
+            Pickup.allWithTeleport()
+            task.wait(0.3)
+
+            Drop.allToZone("Scrapper")
+
+            Util.notify("Sweep", "Clean sweep complete ✅", 4)
+        end)
+    end
+})
+
+ExtraTab:AddSection({ Name = "📦 Bring Options" })
+
+ExtraTab:AddButton({
+    Name = "Bring ALL Items (Circle)",
+    Callback = function()
+        local n = Vacuum.bringAll("circle")
+        Util.notify("Bring", n .. " items (circle)", 3)
+    end
+})
+
+ExtraTab:AddButton({
+    Name = "Bring ALL Items (Grid)",
+    Callback = function()
+        local n = Vacuum.bringAll("grid")
+        Util.notify("Bring", n .. " items (grid)", 3)
+    end
+})
+
+ExtraTab:AddButton({
+    Name = "Bring ALL Items (Stack)",
+    Callback = function()
+        local n = Vacuum.bringAll("stack")
+        Util.notify("Bring", n .. " items (stack)", 3)
+    end
+})
+
+ExtraTab:AddSection({ Name = "🔧 Misc Tools" })
+
+ExtraTab:AddButton({
+    Name = "Equip Old Axe",
+    Callback = function()
+        if Events.equipAxe() then
+            Util.notify("Tool", "Old Axe equipped", 2)
+        else
+            Util.notify("Error", "No Old Axe in inventory", 3)
+        end
+    end
+})
+
+ExtraTab:AddButton({
+    Name = "Inspect Bag",
+    Callback = function()
+        local bag = Util.getBag()
+        if not bag then
+            Util.notify("Error", "No ItemBag", 3)
+            return
+        end
+        local children = bag:GetChildren()
+        local itemNames = {}
+        for _, slot in ipairs(children) do
+            table.insert(itemNames, slot.Name)
+        end
+        Util.notify("Bag", #children .. " slots: " .. table.concat(itemNames, ", "):sub(1, 80), 5)
+    end
+})
+
+ExtraTab:AddButton({
+    Name = "Inspect Inventory",
+    Callback = function()
+        local inv = LP:FindFirstChild("Inventory")
+        if not inv then
+            Util.notify("Error", "No Inventory", 3)
+            return
+        end
+        local children = inv:GetChildren()
+        local names = {}
+        for _, c in ipairs(children) do
+            table.insert(names, c.Name)
+        end
+        Util.notify("Inventory", #children .. " items: " .. table.concat(names, ", "):sub(1, 80), 5)
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              MISC TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+MiscTab:AddSection({ Name = "🛡️ Anti-AFK" })
+
+MiscTab:AddToggle({
+    Name = "Anti-AFK (Prevent Kick)",
+    Default = false,
+    Callback = function(v) State.antiAfkOn = v end
+})
+
+MiscTab:AddSection({ Name = "📊 Statistics" })
+
+MiscTab:AddButton({
+    Name = "Show Current Stats",
+    Callback = function()
+        local animals = #Scan.getAllAnimals()
+        local chests = #Scan.getAllChests()
+        local items = #Scan.getAllItems()
+        local trees = #Scan.getAllTrees()
+        local npcs = #Scan.getAllNPCs()
+        local uptime = math.floor(tick() - State.startTime)
+        local minutes = math.floor(uptime / 60)
+        local seconds = uptime % 60
+
+        Util.notify("Stats",
+            string.format("🐺%d 🎁%d 📦%d 🌲%d 👤%d | ⏱ %d:%02d",
+                animals, chests, items, trees, npcs, minutes, seconds),
+            6)
+    end
+})
+
+MiscTab:AddButton({
+    Name = "Show Session Counters",
+    Callback = function()
+        Util.notify("Counters",
+            string.format("Killed: %d | Chests: %d | Items: %d",
+                State.killCounter, State.chestCounter, State.itemCounter),
+            5)
+    end
+})
+
+MiscTab:AddButton({
+    Name = "Reset Session Counters",
+    Callback = function()
+        State.killCounter = 0
+        State.chestCounter = 0
+        State.itemCounter = 0
+        Util.notify("Counters", "Reset", 2)
+    end
+})
+
+MiscTab:AddSection({ Name = "⚙️ Reset / Cleanup" })
+
+MiscTab:AddButton({
+    Name = "🛑 STOP ALL AUTOMATION",
+    Callback = function()
+        State.autoKillOn       = false
+        State.autoKillNoToolOn = false
+        State.autoBreakOn      = false
+        State.autoOpenChests   = false
+        State.autoPickupOn     = false
+        State.autoDropOn       = false
+        State.autoTarget       = false
+        State.hitboxOn         = false
+        State.reachOn          = false
+        if State.reachConn then State.reachConn:Disconnect(); State.reachConn = nil end
+        Util.notify("Stop", "All automation stopped", 3)
+    end
+})
+
+MiscTab:AddButton({
+    Name = "🧹 Reset All States",
+    Callback = function()
+        State.autoKillOn       = false
+        State.autoKillNoToolOn = false
+        State.autoBreakOn      = false
+        State.autoOpenChests   = false
+        State.autoPickupOn     = false
+        State.autoDropOn       = false
+        State.autoTarget       = false
+        State.hitboxOn         = false
+        State.reachOn          = false
+        State.espAnimals       = false
+        State.espPlayers       = false
+        State.espChests        = false
+        State.espItems         = false
+        State.espTrees         = false
+        State.espNPCs          = false
+        State.noclipOn         = false
+        State.infJumpOn        = false
+        State.antiAfkOn        = false
+        if State.reachConn then State.reachConn:Disconnect(); State.reachConn = nil end
+        ESP.clear()
+        Util.notify("Reset", "All states reset", 3)
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              VISUAL TAB
+-- ═══════════════════════════════════════════════════════════════════════════
+VisualTab:AddSection({ Name = "🌌 Lighting" })
+
+VisualTab:AddToggle({
+    Name = "Full Bright",
+    Default = false,
+    Callback = function(v)
+        State.fullBright = v
+        setFullBright(v)
+    end
+})
+
+VisualTab:AddToggle({
+    Name = "No Fog",
+    Default = false,
+    Callback = function(v)
+        State.noFog = v
+        setNoFog(v)
+    end
+})
+
+VisualTab:AddSection({ Name = "📷 Camera" })
+
+VisualTab:AddSlider({
+    Name = "FOV",
+    Min = 70, Max = 120, Default = 70, Increment = 1,
+    ValueName = "°",
+    Callback = function(v)
+        State.fovValue = v
+        Camera.FieldOfView = v
+    end
+})
+
+VisualTab:AddToggle({
+    Name = "Lock FOV",
+    Default = false,
+    Callback = function(v)
+        State.fovLockOn = v
+        if v then
+            task.spawn(function()
+                while State.fovLockOn do
+                    Camera.FieldOfView = State.fovValue or 70
+                    task.wait(0.5)
+                end
+            end)
+        end
+    end
+})
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                          CHARACTER RESPAWN HOOK
+-- ═══════════════════════════════════════════════════════════════════════════
+LP.CharacterAdded:Connect(function(c)
+    Character = c
+    task.wait(0.6)
+    local h = c:FindFirstChildOfClass("Humanoid")
+    if h then
+        h.WalkSpeed = State.walkSpeed or 16
+        h.JumpPower = State.jumpPower or 50
+    end
+    if State.flyOn then
+        task.wait(0.5)
+        Movement.stopFly()
+        Movement.startFly()
+    end
+end)
+
+-- ═══════════════════════════════════════════════════════════════════════════
+--                              FINISH
+-- ═══════════════════════════════════════════════════════════════════════════
+Window:SetGradient(Color3.fromRGB(0, 200, 150))
+
+Util.notify("Map Script v3", "Complete Edition loaded ✅", 5)
+Util.log("Loaded successfully")
+Util.log("Total features: ~90+ controls across 9 tabs")
+
+-- Print summary
+print("═══════════════════════════════════════════════════════")
+print("  MAP SCRIPT v3 — COMPLETE EDITION")
+print("═══════════════════════════════════════════════════════")
+print("  Tabs: Main, Loot, Combat, ESP, Teleport, Movement,")
+print("        Tools, Misc, Visual")
+print("  Features: Physics Vacuum, Full Farm, Auto Kill,")
+print("           ESP, Teleport, Fly, Noclip, Chests,")
+print("           Trees, Brings, Drop Zones, Stats")
+print("═══════════════════════════════════════════════════════")
