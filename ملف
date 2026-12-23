@@ -14,3 +14,55 @@ workspace.Dropped_Items
 منطقه فايت لفل 2000 و مكان 3769.7099609, -92.3203049, -551.6708984
 مستر بيست لفل 2100 و مكان 1799.7500000, -90.4590073, -4829.4692383
 منطقه رايد لفل 1500 مكان 2750.7080078, -57.3258171, -4489.9965820
+
+
+أوتو لفل
+لفل 0 إلى 50
+workspace.Monster:GetChildren()[7]
+في خمسه من نفس نوع فسوي
+
+لفل 50 إلى 100
+workspace.Monster["Golden Floppa"]
+في خمسه من نفس نوع فسوي
+
+لفل 100 إلى 200
+workspace.Monster["Big Floppa"]
+منه بس واحد و هو boss
+
+لفل 200 إلى 250
+workspace.Monster:GetChildren()[20]
+في خمسه من نفس نوع فسوي
+
+لفل 250 إلى 300
+workspace.Monster["Walter Dog"]
+منه بس واحد و هو boss
+
+من لفل 300 إلى 350
+workspace.Monster["Staring Fish"]
+في اربعه من نفس نوع فسوي
+
+من لفل 350 إلى 450
+workspace.Monster:GetChildren()[13]
+في سته من نفس نوع فسوي
+
+من لفل 450 إلى 500
+workspace.Monster["The Rock"]
+في خمسه من نفس نوع فسوي
+
+من لفل 500 إلى 550
+workspace.Monster:GetChildren()[8]
+في منه أربعه من نفس نوع فسوي
+
+من لفل 550 إلى 600
+workspace.Monster["Sus Face"]
+منه بس واحد وهو boss
+
+من لفل 600 إلى 650
+workspace.Monster["Snow Tree"]
+منه بس واحد وهو boss
+
+من لفل 650 إلى 700
+workspace.Monster:GetChildren()[9]
+منه سته من نفس نوع فسوي
+
+من 700 إلى 750
